@@ -1,6 +1,6 @@
 # `@openOODA/website`
 
-Static website source for [https://openOODA.org](https://openOODA.org), served via GitHub Pages from [`docs/`](docs). **v2.7.0** documents the canonical 5-organization architecture: `@openOODA` (4 platform + `.github`), `@openOODA-core` (`11`), `@openOODA-system` (`27`), `@openOODA-apps` (`19`), `@openOODA-games` (`9`) — `66` product packages, `75` repositories total.
+Static website source for [https://openOODA.org](https://openOODA.org), served via GitHub Pages from [`docs/`](docs). **v2.7.1** documents the canonical 5-organization architecture: `@openOODA` (4 platform + `.github`), `@openOODA-core` (`11`), `@openOODA-system` (`27`), `@openOODA-apps` (`19`), `@openOODA-games` (`9`) — `66` product packages, `75` repositories total.
 
 **Zero telemetry.** The shipped webroot carries no third-party beacons or remote
 subresource loads — `core/site_check.oo`, `tests/`, `make site-gate`, both CI gates,
@@ -10,7 +10,7 @@ full invariant and verification ladder.
 ## Layout
 
 - [`docs/index.html`](docs/index.html) — Main landing page, interactive `ootheme` switcher, 5-organization explorer, repository completion tracker, and direct ISO / Buildbox downloads
-- [docs/install.sh](docs/install.sh) — Installer copy served at https://openooda.org/install.sh (v2.7.0)
+- [docs/install.sh](docs/install.sh) — Installer copy served at https://openooda.org/install.sh (v2.7.1)
 - [`docs/CNAME`](docs/CNAME) — Custom domain binding (`openooda.org`)
 - [`docs/styles/`](docs/styles) & [`docs/js/`](docs/js) — Stylesheets and interactive preview scripts (local only)
 - [`docs/assets/`](docs/assets) — SVG icons and diagrams
