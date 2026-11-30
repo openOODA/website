@@ -8,8 +8,9 @@
   align-items: center;
   gap: 8px;
   color: var(--hot);
-  background: var(--phosphor-dim);
-  border: 1px solid var(--border-accent-color);
+  background: linear-gradient(90deg, var(--phosphor-dim),
+    color-mix(in srgb, var(--ooda-ramp-lo, #123146) 35%, transparent));
+  border: 1px solid var(--border-accent-color, var(--ooda-ramp-hi, #44ccff));
   box-shadow: 2px 2px 0 0 #000;
   padding: 4px 12px;
   font-size: 11px;
@@ -183,6 +184,16 @@
 }
 
 @media (max-width: 640px) {
-  .terminal-install-box { flex-direction: column; align-items: stretch; }
-  .copy-action-btn { width: 100%; text-align: center; }
+  .terminal-install-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .copy-action-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-cursor { animation: none; }
+  .tenets-track { animation: none; }
 }

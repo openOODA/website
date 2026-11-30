@@ -34,6 +34,13 @@
   --review-glow: rgba(var(--hot-rgb, 162, 255, 188), 0.92);
   --review-inner: rgba(var(--accent-rgb, 80, 250, 123), 0.045);
 
+  /* ooda-theme Motif & Ramp Bridge Tokens */
+  --ooda-ramp-lo: #123146;
+  --ooda-ramp-hi: #44ccff;
+  --ooda-motif: aurora;
+  --ooda-fx: subtle;
+  --ooda-scanline-alpha: 0.03;
+
   --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas,
     "Liberation Mono", Courier, monospace;
 }
@@ -105,9 +112,11 @@ body.terminal-body {
   min-height: 52px;
   padding: 8px 20px;
   background: var(--bg-titlebar);
-  background-image: linear-gradient(rgba(18, 22, 28, 0) 50%, rgba(0, 0, 0, 0.42) 50%);
-  background-size: 100% 4px;
-  border-bottom: 2px solid var(--border-accent-color);
+  background-image:
+    linear-gradient(90deg, rgba(var(--accent-rgb, 80, 250, 123), 0.06), transparent 45%),
+    linear-gradient(rgba(18, 22, 28, 0) 50%, rgba(0, 0, 0, calc(var(--ooda-scanline-alpha, 0.03) * 14)) 50%);
+  background-size: 100% 100%, 100% 4px;
+  border-bottom: 2px solid var(--border-accent-color, var(--ooda-ramp-hi, #44ccff));
   box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.85), 0 8px 24px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -224,9 +233,7 @@ code {
   opacity: 0;
   pointer-events: none;
   transform: translateY(4px);
-  /* Hidden with display, not opacity: an absolutely positioned tooltip is
-     still laid out while transparent, so it stretched the paragraph that
-     holds it past the viewport on a narrow screen. */
+  /* Hidden via display so transparent tooltip does not expand narrow viewports. */
   display: none;
   transition: opacity 0.12s steps(2), transform 0.12s steps(2);
 }
@@ -236,11 +243,13 @@ code {
   opacity: 1;
   transform: translateY(0);
 }
-
 @media (max-width: 760px) {
   .window-title { display: none; }
   .window-titlebar { padding: 6px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-port { scroll-snap-type: none; }
+  .term-status-online { animation: none; }
+  .term-cursor { animation: none; }
+  .tenets-track { animation: none; }
 }
