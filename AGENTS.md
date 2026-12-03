@@ -29,7 +29,7 @@ capability register — the public site honors the same law in the webroot:
 
 ```
 AGENTS.md   this card
-README.md   project overview + system requirements matrix
+README.md   project overview & completion tracker docs
 LICENSE     project license
 Makefile    build / test / verify / site-gate / clean (bin/website, .ooda-cache/)
 anchor.oo   root facade — re-exports the conformance checker
