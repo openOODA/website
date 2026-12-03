@@ -1,6 +1,6 @@
 # `@openOODA/website`
 
-Static website source for [https://openOODA.org](https://openOODA.org), served via GitHub Pages from [`docs/`](docs). **v2.8.0** documents the canonical 5-organization architecture: `@openOODA` (4 platform + `.github`), `@openOODA-core` (`11`), `@openOODA-system` (`27`), `@openOODA-apps` (`19`), `@openOODA-games` (`9`) — `66` product packages, `75` repositories total.
+Static website source for [https://openOODA.org](https://openOODA.org), served via GitHub Pages from [`docs/`](docs). **v2.8.0** documents the canonical 5-organization architecture: `@openOODA` (4 platform + `.github`), `@openOODA-core` (`11`), `@openOODA-system` (`29`), `@openOODA-apps` (`19`), `@openOODA-games` (`9`) — `68` product packages, `77` repositories total.
 
 **Zero telemetry.** The shipped webroot carries no third-party beacons or remote
 subresource loads — `core/site_check.oo`, `tests/`, `make site-gate`, both CI gates,
@@ -9,6 +9,7 @@ full invariant and verification ladder.
 
 ## Layout
 
+- [`LICENSE`](LICENSE) — Project license
 - [`docs/index.html`](docs/index.html) — Main landing page, interactive `ootheme` switcher, 5-organization explorer, repository completion tracker, and direct ISO / Buildbox downloads
 - [docs/install.sh](docs/install.sh) — Installer copy served at https://openooda.org/install.sh (v2.8.0)
 - [`docs/CNAME`](docs/CNAME) — Custom domain binding (`openooda.org`)
@@ -21,7 +22,7 @@ full invariant and verification ladder.
 
 ## Repository Completion Tracker
 
-The tracker on the landing page is a live census of all `75` repositories across the
+The tracker on the landing page is a live census of all `77` repositories across the
 five organizations. It is generated, never hand-edited, so the page cannot drift from
 the repositories it describes.
 

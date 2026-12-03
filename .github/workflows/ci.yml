@@ -25,9 +25,11 @@ jobs:
         working-directory: site
         run: |
           set -euo pipefail
-          # 8-entry repo root: at most 8 non-hidden entries at root.
-          n=$(find . -maxdepth 1 -mindepth 1 ! -name '.*' | wc -l)
-          test "$n" -le 8 || { echo "ERR root entries=$n > 8"; exit 1; }
+          # Canonical source root: LICENSE plus at most 9 non-hidden entries;
+          # generated bin/ and dist/ artifacts are not source entries.
+          test -f LICENSE
+          n=$(find . -maxdepth 1 -mindepth 1 ! -name '.*' ! -name 'bin' ! -name 'dist' | wc -l)
+          test "$n" -le 9 || { echo "ERR root entries=$n > 9"; exit 1; }
           test -d docs && cd docs
           test -f index.html
           test -f CNAME
