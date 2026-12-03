@@ -1,6 +1,6 @@
 name: tracker
 
-# Regenerates the repository completion tracker in docs/index.html from the live
+# Regenerates the repository completion tracker in docs/repos.html from the live
 # state of the five canonical organizations, and opens a pull request when the
 # page has fallen behind. The page is never edited by hand, so this keeps the
 # published portal honest about what has actually shipped.

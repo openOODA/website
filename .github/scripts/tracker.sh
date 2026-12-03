@@ -44,7 +44,7 @@ ORG_SHORT = {"openOODA": "ROOT", "openOODA-core": "CORE",
 CI_ORGS = {"openOODA"}
 API = "https://api.github.com/graphql"
 REST = "https://api.github.com"
-PAGE = os.path.join(ROOT, "docs", "index.html")
+PAGE = os.path.join(ROOT, "docs", "repos.html")
 NOW = datetime.datetime.now(datetime.timezone.utc).timestamp()
 
 # --------------------------------------------------------------------------

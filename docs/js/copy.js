@@ -23,11 +23,8 @@ function copySnippet(elementId, btn) {
   if (!el) return;
   const text = (el.innerText || el.textContent || "").trim();
   const showFeedback = () => {
-    window.__oodaEnsureWasm().then(({ ex, readStr }) => {
-      const original = btn.innerText;
-      const label = readStr(ex.oo_ui_copy_label());
-      const color = readStr(ex.oo_ui_copy_color());
-      const ms = Number(ex.oo_ui_copy_timeout_ms());
+    const original = btn.innerText;
+    const paint = (label, color, ms) => {
       btn.innerText = label;
       btn.style.borderColor = color;
       btn.style.color = color;
@@ -36,7 +33,10 @@ function copySnippet(elementId, btn) {
         btn.style.borderColor = "";
         btn.style.color = "";
       }, ms);
-    });
+    };
+    window.__oodaEnsureWasm().then(({ ex, readStr }) => {
+      paint(readStr(ex.oo_ui_copy_label()), readStr(ex.oo_ui_copy_color()), Number(ex.oo_ui_copy_timeout_ms()));
+    }).catch(() => paint("COPIED", "", 1600));
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(showFeedback).catch(() => fallbackCopy(text, showFeedback));
