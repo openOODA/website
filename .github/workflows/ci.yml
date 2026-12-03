@@ -48,7 +48,7 @@ jobs:
           grep -oE '(src|href)="[^"]+"' index.html \
             | sed -E 's/^(src|href)="([^"]+)".*/\2/' \
             | grep '^/' \
-            | sed -E 's/\?.*$//' \
+            | sed -E 's/[?#].*$//' \
             | while read -r ref; do
                 test -f ".$ref" || { echo "ERR broken asset ref: $ref"; exit 1; }
               done

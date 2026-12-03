@@ -145,11 +145,12 @@ window.__oodaEnsureWasm = window.__oodaEnsureWasm || function () {
       ensureLuts(ar, ag, ab, hr, hg, hb);
 
       ripples = ripples.filter((rp) => t - rp.born < rp.dur);
-      const originY = Math.round(height * 0.44 - (WM_H * cellPx) * 0.5 - scrollY * 0.45);
+      const isSub = true;
+      const originY = isSub ? Math.round(port.getBoundingClientRect().top + 24 - scrollY) : Math.round(height * 0.62 - (WM_H * cellPx) * 0.5 - scrollY * 0.45);
       const pb = new Int32Array(w.ex.memory.buffer, w.base + w.paramBase, 40);
       const rCnt = Math.min(6, ripples.length);
       pb[0] = width; pb[1] = height; pb[2] = cellPx; pb[3] = originX; pb[4] = originY;
-      pb[5] = cols; pb[6] = rows; pb[7] = Math.round(sub * 1000); pb[8] = Math.floor(t);
+      pb[5] = cols; pb[6] = rows; pb[7] = isSub ? 0 : Math.round(sub * 1000); pb[8] = Math.floor(t);
       pb[9] = Math.round(mouse.x); pb[10] = Math.round(mouse.y); pb[11] = mouse.active ? 1 : 0;
       pb[12] = rCnt;
       for (let i = 0; i < rCnt; i++) {

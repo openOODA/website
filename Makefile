@@ -165,7 +165,7 @@ site-gate:
 	grep -oE '(src|href)="[^"]+"' docs/index.html \
 		| sed -E 's/^(src|href)="([^"]+)".*/\2/' \
 		| grep '^/' \
-		| sed -E 's/\?.*$$//' \
+		| sed -E 's/[?#].*$$//' \
 		| while read -r ref; do \
 			test -f "docs$$ref" || { echo "ERR broken asset ref: $$ref"; exit 1; }; \
 		done; \

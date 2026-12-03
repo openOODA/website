@@ -47,7 +47,9 @@ pub fn site_refs_ok(fs: &FsReadCap, html: String) -> Bool {
                 // Assets carry a ?v=hash stamp so a deploy cannot be served
                 // with stale CSS or JavaScript out of the edge cache; the file
                 // a reference points at is the part before the "?".
-                let at: Int = str_index_of(r, "?");
+                let q_at: Int = str_index_of(r, "?");
+                let h_at: Int = str_index_of(r, "#");
+                let at: Int = if h_at >= 0 && (q_at < 0 || h_at < q_at) { h_at } else { q_at };
                 let clean: String = if at >= 0 { byte_slice(r, 0, at) } else { r };
                 if !oo_path_exists(fs, "docs" + clean) { return false; }
                 n = n + 1;
