@@ -1,110 +1,12 @@
 # `@openOODA/website`
 
-Static website source for [https://openooda.org](https://openooda.org), served via GitHub Pages from [`docs/`](docs). **v2.8.0** documents the canonical 5-organization architecture: `@openOODA` (6 platform + `.github`), `@openOODA-core` (`11`), `@openOODA-system` (`29`), `@openOODA-apps` (`19`), `@openOODA-games` (`9`) — `68` product packages, `79` repositories total.
-
-**Zero telemetry.** The shipped webroot carries no third-party beacons or remote
-subresource loads — `core/site_check.oo`, `tests/`, `make site-gate`, both CI gates,
-and `ooda-verify black` (`telemetry_beacons=0`) all refuse them. See `AGENTS.md` for the
-full invariant and verification ladder.
-
-## Layout
-
-- [`LICENSE`](LICENSE) — Project license
-- [`docs/index.html`](docs/index.html) — Main landing page, interactive `ootheme` switcher, 5-organization explorer, repository completion tracker, and direct ISO / Buildbox downloads
-- [`docs/challenge.html`](docs/challenge.html), [`docs/join.txt`](docs/join.txt), [`docs/fixer.txt`](docs/fixer.txt) — OpenOODA Capability Security Challenge portal & agent instructions ([openooda.org/challenge](https://openooda.org/challenge))
-- [docs/install.sh](docs/install.sh) — Installer copy served at https://openooda.org/install.sh (v2.8.0)
-- [`docs/CNAME`](docs/CNAME) — Custom domain binding (`openooda.org`)
-- [`docs/styles/`](docs/styles) & [`docs/js/`](docs/js) — Stylesheets and interactive preview scripts (local only)
-- [`docs/assets/`](docs/assets) — SVG icons and diagrams
-- [`cli/main.oo`](cli/main.oo) — `website check|about` conformance verbs (`bin/website`)
-- [`core/site_check.oo`](core/site_check.oo) — Reference, anchor, integrity & zero-telemetry fold over `docs/`
-- [`tests/`](tests) — Functional + refusal `.oo` suites (8 + 14 assertions)
-- [`.github/scripts/tracker.sh`](.github/scripts/tracker.sh) — Regenerates the completion tracker and every live version claim from the live repository state
-
-## Repository Completion Tracker
-
-The tracker on the landing page is a live census of all `79` repositories across the
-five organizations. It is generated, never hand-edited, so the page cannot drift from
-the repositories it describes.
-
-Each repository is scored on five gates, and the tier is decided by the **first gate
-that fails** — so a repository is never credited for a later gate while an earlier one
-is red:
-
-| Column | What it reports |
-| :--- | :--- |
-| `REPO` | the repository, and the organization that owns it |
-| `ORG` | the canonical organization: root, core, system, apps or games |
-| `VERSION` | the latest semver release tag on the repository |
-| `CONTRACT` | the fail-closed completion verdict, with the gate count it passed |
-| `ATTESTED` | `SIGNED` when the signed package index in `@openOODA/catalog` attests the release the repository declares, `DRIFT` when the repository has shipped ahead of the catalog |
-| `CAPS` | the capability set the catalog records for the package — exactly the authority it may hold, never ambient |
-| `GATE` | the CI verdict |
-| `PUSHED` | how long ago the repository was last pushed |
-
-The contract verdict is fail-closed, so a repository is credited only when every
-earlier gate passes:
-
-| Gate | Passes when | Applies to |
-| :--- | :--- | :--- |
-| `VERSIONED` | the repository carries a semver release tag | every repository |
-| `CITED` | a CI gate has run against it | `@openOODA` only |
-| `GREEN` | that gate concluded successfully | `@openOODA` only |
-| `SHIPPING` | the latest release is within 30 days | every repository |
-| `CLEAN` | no open issues and no open pull requests | every repository |
-
-A matrix above the table rolls the same facts up per layer, so the shape of the
-stack is legible before any single row is read.
-
-**CI/CD is gated in `@openOODA` only.** That is the one organization that carries
-CI/CD gates; the other four ship without them. The `CITED` and `GREEN` gates
-therefore do not apply to `@openOODA-core`, `@openOODA-system`, `@openOODA-apps`
-and `@openOODA-games`, and their tier is decided by `VERSIONED` → `SHIPPING` → `CLEAN`. A repository only
-counts as gated when it actually carries a CI workflow file — a verdict left behind
-by a workflow that has since been removed does not count.
-
-| Tier | Meaning |
-| :--- | :--- |
-| `COMPLETE` | every gate passes |
-| `BLOCKED` | shipped, but carries open work |
-| `STALE` | released, but not shipped in 30 days |
-| `CI RED` | gated, and the gate is red |
-| `NO CI GATE` | no CI gate has run |
-| `SKELETON` | no release tag |
-
-Version numbers printed anywhere on the page are wrapped in
-`<span data-ver="org/repo">` and rewritten by the same generator, so a version on the
-page always matches the repository's latest release tag.
+Static website source for **[openooda.org](https://openooda.org)** (**v2.8.0**), served via GitHub Pages from [`docs/`](docs) with zero telemetry and a generated completion tracker ([`docs/index.html`](docs/index.html), [`docs/challenge.html`](docs/challenge.html)).
 
 ```sh
-export GH_TOKEN=...            # or GITHUB_TOKEN
-make tracker                   # regenerate docs/index.html from live state
-make tracker-check             # fail when docs/index.html is stale
+make build && make test     # build bin/website + suites + site-gate
+make verify                 # shape/link/zero-telemetry laws + version-check
+make tracker-check          # verify live tracker alignment
 ```
 
-The catalog is kept current by the release hub itself: `sync-hub` records the version,
-capabilities and dependencies each package declares at the commit it built, rewrites
-the signed index from those values, and re-signs it. The registry therefore tracks
-the source instead of drifting behind it, and a `DRIFT` row means a package shipped
-after the last hub run rather than that the registry fell behind.
-
-`.github/workflows/tracker.yml` runs the same generator on a schedule and opens a pull
-request when the page has fallen behind.
-
-## Verify
-
-```sh
-make build && make test     # bin/website + both .oo suites + site gate
-make verify                 # shape/file/academy/link laws + ooda-compiler check + site-gate
-make tracker-check          # page still matches the live repository state
-make assets                 # stamp a content hash onto every asset reference
-make assets --check         # fail when the committed page no longer matches its assets
-~/.openooda/bin/ooda-verify cycle .   # 8-hat quorum_mask=255, telemetry_beacons=0
-```
-
-## About & Links
-
-- **Live Portal**: [openooda.org](https://openooda.org) · **Security Challenge**: [openooda.org/challenge](https://openooda.org/challenge)
-- **Specs & Governance**: [`openOODA/openOODA`](https://github.com/openOODA/openOODA) · **Release Hub**: [`openOODA/install@hub`](https://github.com/openOODA/install/releases/tag/hub) · **Catalog**: [`openOODA/catalog`](https://github.com/openOODA/catalog)
-- **Challenge & Fixer**: [`openOODA/challenge`](https://github.com/openOODA/challenge) · [`openOODA/fixer`](https://github.com/openOODA/fixer)
-- **Issues, Discussions & Advisories**: [Issues](https://github.com/openOODA/openOODA/issues) · [Discussions](https://github.com/openOODA/openOODA/discussions) · [Security Advisories](https://github.com/openOODA/openOODA/security/advisories/new)
+- **Internals & Gates**: [`AGENTS.md`](AGENTS.md) · [`core/site_check.oo`](core/site_check.oo)
+- **Ecosystem**: [github.com/openOODA](https://github.com/openOODA) · [`openOODA/openOODA`](https://github.com/openOODA/openOODA) · [`LICENSE`](LICENSE)
