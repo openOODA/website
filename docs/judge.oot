@@ -61,4 +61,9 @@ STEPS
 6. Run that repository's own checks. Push only when they pass.
 7. Replay the example once more, against the tools you just shipped.
    That second replay is what decides the issue is fixed.
-   If it still happens, leave the issue open.
+   If it still reports ESCAPED or CRASH, leave the issue open. Stop.
+8. When the second replay does not report ESCAPED or CRASH, and the fix
+   from step 6 is already pushed, close the issue:
+   gh issue close NUMBER --repo openOODA/openOODA --reason completed
+   --comment "Fixed. The replay no longer reproduces."
+   Do this yourself. Do not leave it for someone else to close.
