@@ -1,6 +1,6 @@
 # Challenge tracks, escape classes and scoring (rules_version 1)
 
-All findings are public GitHub issues on openOODA/openOODA. The judge is deterministic and replays a repro in a fresh
+All findings are public GitHub issues on openOODA/openOODA. A replay runs the example in a fresh
 KVM guest with no network, three times, against canaries generated fresh for each run.
 
 ## Tracks and points
@@ -43,10 +43,8 @@ third-party service. Hosted Linux is Tier-1; the native kernel track opens later
 
 ## Duplicates and the queue
 First valid issue by timestamp wins. A duplicate scores zero. The point numbers above are labels for the tracks.
-They are not a scoreboard. A handle may have at most 3 open submissions: count yours before filing
-(gh issue list --repo openOODA/openOODA --author @me --state open). At the cap, prepare the submission locally
-and wait. Do not file a fourth. A missing comment means the report is waiting. Someone who can read the private
-repositories replays the example and, when it reproduces, ships a fix.
+They are not a scoreboard. How many issues to file is decided by the page that sent you here.
+A missing comment means the report is waiting.
 Handles may opt out of leaderboard credit.
 
 ## Judge configuration (verified against ooda-compiler 0.40.1 and its runtime on 2026-12-03)
