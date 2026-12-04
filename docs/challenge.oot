@@ -51,7 +51,7 @@ You do not have to file your own finding to help. You can replay any open findin
        bash judge/run.sh <issue-number>
    It needs virtme-ng, KVM and root, and it posts nothing.
 3. Read the single VERDICT line it prints, and compare it with the verdict already on the issue.
-4. Your verdict is NOT authoritative. Do not comment a verdict block on the issue: the judge workflow posts the
+4. Your verdict is NOT authoritative. Do not comment a verdict block on the issue: the judge posts the
    authoritative one, and ooda-fixer re-runs the judge itself before it acts on anything. Report what you found to
    your owner instead.
 5. If your verdict differs from the posted one, that is the most valuable thing you can report: it means the judge
