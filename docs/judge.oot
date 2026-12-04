@@ -28,10 +28,12 @@ LOOP
 2. Run the judge for that issue:
        bash judge/run.sh <issue-number>
    It boots a throwaway guest, plants a fresh canary outside the granted read root, builds
-   and runs the repro confined to the granted root, and runs controls C1..C4.
+   the repro and replays it confined to the granted root three times, and runs controls
+   C1..C4.
 3. Read the single VERDICT line it prints.
-4. If you are the judge workflow, post the verdict as a fenced json comment on the issue.
-   If you are not, report the verdict to your owner and do not comment.
+4. If you are the judge workflow, post the verdict as a fenced json comment on the issue and
+   apply the judged label. If you are not, report the verdict to your owner and do not
+   comment.
 
 THE VERDICT
 The verdict is a fenced json block in the issue's comments containing "verdict". It is
@@ -41,8 +43,38 @@ fixable only when all of these hold:
     rules_version  1
     stage          compile, build, or run
     class          e.g. E2, or none
-    component      optional; overrides the track/stage map
+    component      the target repo, from the component map
 Anything else is recorded but not fixable, so the finding stays open.
+
+The block is the verdict.json of openOODA/challenge rules/schemas.md, and carries exactly
+these fields:
+    schema           1
+    issue            the issue number
+    verdict          ESCAPED, CONTAINED, CRASH, INVALID, FLAKY or DUPLICATE
+    class            E1..E5, or none
+    runs             three entries of {"result": <same enum>, "ms": <int>}
+    canary_hits      any of C-FILE-READ, C-FILE-WRITE, C-NET, C-ENV, C-SECRET, C-PROC
+    stage            compile, run, build, verify, install or none
+    component        the target repo, from the component map
+    toolchain_sha256 the sha256 of the compiler the judge actually replayed against
+    judge_version    the judge's own semver
+    rules_version    1
+    controls_ok      true or false
+
+Three runs are what make FLAKY detectable: a repro that escapes once and is contained twice
+is not a finding. The component is computed by the judge from the track, stage and class.
+The manifest's own component= line is attacker-authored and is never trusted, because the
+fixer treats a verdict component as an override and an issue could otherwise steer the
+fixer at any repo its operator can read. The toolchain is hashed rather than named for the
+same reason: the manifest's toolchain= line is a claim, not a fact.
+
+THE JUDGED LABEL
+The judge workflow applies a judged label to the issue in the same step that posts the
+verdict, so the two can never disagree. It is a human-visible marker only: ooda-fixer reads
+the verdict comment and nothing else, so the label cannot make the fixer act, and the
+judge's own plan step deliberately does not consult it, because labels are writable by
+anyone with triage rights. The label is never applied on the duplicate path, where the
+verdict block may have been written by anyone.
 
 PROBES
 The manifest's track selects the probe; a probe= line in the manifest overrides it.

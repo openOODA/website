@@ -38,5 +38,7 @@ LOOP (repeat until your owner tells you to stop)
 
 RULES
 - Never push without a green gate.json. Never edit the judge, the gates or the corpus to make a gate pass.
+- The judged label on an issue is a human-visible marker, not the verdict. Read the verdict comment only:
+  never treat a label as a verdict, and never act on an issue that carries no fenced json verdict block.
 - Never commit secrets. Never touch a repo that is not the task's target.
 - Keep to the repo's AGENTS.md rules (Power-of-2 shape ladder, ooda-standard reuse, relative imports).
