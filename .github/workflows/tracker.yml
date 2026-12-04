@@ -1,13 +1,12 @@
 name: tracker
 
-# Regenerates the repository completion tracker in docs/repos.html from the live
-# state of the five canonical organizations, and opens a pull request when the
-# page has fallen behind. The page is never edited by hand, so this keeps the
-# published portal honest about what has actually shipped.
+# Regenerates the public issue record and the repository tracker, then pushes
+# master when a page has fallen behind. A push from this job does not start
+# the Pages deploy by itself. deploy.yml listens for this workflow to finish.
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,9 +29,7 @@ jobs:
           .github/scripts/findings.sh
           .github/scripts/tracker.sh
 
-      - name: Open a pull request when the page has drifted
-        env:
-          GH_TOKEN: ${{ secrets.OPENOODA_GH_TOKEN || secrets.GITHUB_TOKEN }}
+      - name: Publish when the page has drifted
         run: |
           set -euo pipefail
           pages="docs/index.html docs/challenge.html docs/security.html docs/repos.html"
@@ -42,15 +39,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B feature/tracker-refresh
           git add $pages
           git commit -m "docs: refresh the public issue record and the repository tracker"
-          git push --force origin feature/tracker-refresh
-          gh pr create \
-            --base master \
-            --head feature/tracker-refresh \
-            --title "docs: refresh the public issue record and the repository tracker" \
-            --body "Automated refresh of the public issue counts on the home and challenge pages, plus the repository completion tracker.
-
-            Issue counts come from \`.github/scripts/findings.sh\`. The tracker comes from \`.github/scripts/tracker.sh\`."
-        continue-on-error: true
+          git push origin HEAD:master

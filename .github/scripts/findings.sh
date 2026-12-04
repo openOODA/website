@@ -69,7 +69,7 @@ for issue in issues:
     verdict = verdict_of(issue["number"])
     labels = [label["name"] for label in issue["labels"]]
     if issue["state"] != "OPEN":
-        status = "FIXED"
+        status = "CLOSED"
     elif verdict:
         status = verdict
     elif "judged" in labels:
@@ -103,10 +103,8 @@ strip = (
     '<div class="strip">'
     + stat("is%3Aissue+label%3Afinding", filed, "FINDINGS FILED")
     + stat("is%3Aissue+label%3Ajudged", judged, "JUDGED")
-    + stat("is%3Aissue+is%3Aclosed+label%3Afinding", closed, "FIXED")
+    + stat("is%3Aissue+is%3Aclosed+label%3Afinding", closed, "CLOSED")
     + stat("is%3Aissue+is%3Aopen+label%3Afinding", open_n, "OPEN")
-    + '<div class="stat"><b><a href="https://github.com/openOODA/challenge/actions/runs/47050780924">'
-    + "4/4</a></b><span>JUDGE CONTROLS</span></div>"
     + "</div><!-- /FINDINGS:STATS -->"
 )
 
@@ -198,7 +196,7 @@ security_text = security_text.replace(
 security.write_text(security_text)
 
 print(
-    "findings: filed=%d judged=%d fixed=%d open=%d"
+    "findings: filed=%d judged=%d closed=%d open=%d"
     % (filed, judged, closed, open_n)
 )
 PY
