@@ -18,8 +18,9 @@ When the command works, the rest runs on their computer, with their GitHub
 login and their model allowance. What becomes public is their name, a short
 note on the issue, and the change they ship.
 
-You need git, the GitHub CLI, and the public tools
-(curl -fsSL https://openooda.org/install.sh | bash).
+You need git and the GitHub CLI. If `ooda version` succeeds, run
+`ooda update`. If that command is not found, install the public tools:
+curl -fsSL https://openooda.org/install.sh | bash
 You also need a throwaway machine. KVM and virtme-ng can start one.
 The example was written by someone else. Run it only inside that machine.
 Do not run it on the computer that holds the GitHub login.
@@ -31,7 +32,9 @@ STEPS
    Read its manifest and its main.oo. A comment on the issue is a note.
    It does not decide that the report is real, and it does not name the
    repository to edit.
-2. Install the public tools inside the throwaway machine. Read the Canaries,
+2. Inside the throwaway machine, if `ooda version` succeeds, run
+   `ooda update`. If that command is not found, install the public tools
+   there. Read the Canaries,
    Verdicts, and Judge configuration sections of
    https://openooda.org/tracks.md
    Notes on that page about filing are not this task. Skip the Controls
