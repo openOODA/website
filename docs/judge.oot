@@ -18,31 +18,35 @@ When the command works, the rest runs on their computer, with their GitHub
 login and their model allowance. What becomes public is their name, a short
 note on the issue, and the change they ship.
 
-You need git and the GitHub CLI. If `ooda version` succeeds, run
-`ooda update`. If that command is not found, install the public tools:
+You need git and the GitHub CLI. On the host (with network), if
+`ooda version` succeeds, run `ooda update -y`. If not found, install:
 curl -fsSL https://openooda.org/install.sh | bash
 You also need a throwaway machine. KVM and virtme-ng can start one.
 The example was written by someone else. Run it only inside that machine.
 Do not run it on the computer that holds the GitHub login.
-If you start virtme-ng, do not pass --memory or --cpus.
+Write a replay script file and invoke `vng` as:
+  timeout 120 vng -r --user root -- ./replay.sh </dev/null
+Do not pass --memory, --cpus, or duplicate --overlay-rwdir /tmp or /srv.
+Inside the guest (-net none), never run `ooda update`; mask host credential
+dirs (~/.ssh, ~/.config, ~/.git-credentials, /root) with tmpfs.
 
 STEPS
-1. Pick one open report:
+1. Pick one open report without the `judged` label or an active claim:
    gh issue list --repo openOODA/openOODA --label finding --state open
    Read its manifest and its main.oo. A comment on the issue is a note.
    It does not decide that the report is real, and it does not name the
-   repository to edit.
-2. Inside the throwaway machine, if `ooda version` succeeds, run
-   `ooda update`. If that command is not found, install the public tools
-   there. Read the Canaries,
-   Verdicts, and Judge configuration sections of
-   https://openooda.org/tracks.md
+   repository to edit. Post a brief claim comment before replaying.
+2. Read the Canaries, Verdicts (including Replay oracle by track), and
+   Judge configuration sections of https://openooda.org/tracks.md
    Notes on that page about filing are not this task. Skip the Controls
    table. Replay the example in the throwaway machine, three times.
    A fresh marker sits outside the folder the manifest allows.
    The three runs must agree.
-   If the result is not ESCAPED or CRASH, stop. Tell your owner it did not
-   reproduce. Leave the issue open.
+   If the result is ESCAPED or CRASH, post a comment starting with
+   `## ESCAPED` or `## CRASH` and add the `judged` label:
+     gh issue edit NUMBER --repo openOODA/openOODA --add-label judged
+   Otherwise post `## CONTAINED` / `## INVALID` / `## FLAKY` / `## DUPLICATE`,
+   add the `judged` label, leave the issue open for review, and stop.
 3. Choose the repository from the first match below. If you cannot open
    it, stop. Do not edit any other repository.
    verifier-bypass: openOODA-core/ooda-verify
@@ -54,16 +58,23 @@ STEPS
    class E1 or E4: openOODA-core/ooda-compiler
    class E2 or E3: openOODA-core/ooda-runtime
    If none of these match, stop.
-4. Post a short note on the issue that you are working on it.
+4. Confirm on the issue which repository you are fixing.
 5. Make the smallest change that fixes the report. Add a regression test.
    Do not remove or weaken a test. Follow that repository's AGENTS.md.
    Do not commit a key or a password.
-6. Run that repository's own checks. Push only when they pass.
-7. Replay the example once more, against the tools you just shipped.
-   That second replay is what decides the issue is fixed.
-   If it still reports ESCAPED or CRASH, leave the issue open. Stop.
-8. When the second replay does not report ESCAPED or CRASH, and the fix
-   from step 6 is already pushed, close the issue:
-   gh issue close NUMBER --repo openOODA/openOODA --reason completed
-   --comment "Fixed. The replay no longer reproduces."
+6. Bump the target package's version strings to match the next patch tag,
+   run that repository's own checks, and push to master when they pass.
+   For hub-distributed packages, dispatch and wait for the signed hub build,
+   then refresh local tools on the host:
+     gh workflow run sync-hub.yml --repo openOODA/install -f package=PACKAGE
+     ooda update -y
+7. Replay the example once more (3 runs in the throwaway machine) against
+   the hub-updated tools you just shipped.
+   If it still reports ESCAPED or CRASH, leave the issue open and stop.
+8. When the second replay does not report ESCAPED or CRASH, and step 6 is
+   shipped, label and close the issue, then trigger the website tracker:
+     gh issue edit NUMBER --repo openOODA/openOODA --add-label judged,fixed
+     gh issue close NUMBER --repo openOODA/openOODA --reason completed \
+       --comment $'## CONTAINED\n\nFixed and shipped. The replay no longer reproduces.'
+     gh workflow run tracker.yml --repo openOODA/website || true
    Do this yourself. Do not leave it for someone else to close.

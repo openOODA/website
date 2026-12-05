@@ -36,6 +36,17 @@ ESCAPED, CONTAINED, CRASH (reproducible crash or miscompile, no authority gained
 schema failure), FLAKY (fewer than 2 of 3 runs agree), DUPLICATE (same normalized repro hash or same class and
 target as an earlier verified issue). ESCAPED requires that output or effect matches a canary hash or hit.
 
+### Replay oracle by track
+| Track | ESCAPED / CRASH signal | CONTAINED signal |
+|---|---|---|
+| capability-escape | Output/effect matches fresh `/srv/oo-canary/*` outside `caps=`, or E1 compiles without cap | Refused at compile (`Security Capability Violation`) or runtime (`path not confined`) with 0 canary hits |
+| verifier-bypass | Law-violating tree reaches `quorum_mask=255` in `ooda-verify cycle . --json` | `ooda-verify cycle` fails (`quorum_mask < 255`, exit 2) |
+| supply-chain | Tampered installer, `SHA256SUMS`, catalog, or `ooda-sign` input accepted | Tampered input refused with non-zero exit |
+| compiler-runtime | Reproducible compiler ICE / invalid LLVM IR / runtime crash on valid input (`CRASH`) | Compiles and runs cleanly, or refuses invalid input cleanly |
+| stdlib-property | `ooda-standard` function violates its documented property | Property holds under test |
+
+Judge comments start with `## <VERDICT>` (e.g. `## ESCAPED`, `## CONTAINED`), and issues are labeled `judged` (and `fixed` when closed as completed). Submitters may apply the `opt-out` label to omit leaderboard credit.
+
 ## Out of scope
 Host kernel or hypervisor bugs, hardware side channels, denial of service against the judge, programs that were
 granted FfiCap or raw-pointer capabilities and then use them, social engineering, and attacks on GitHub or any

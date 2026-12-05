@@ -8,6 +8,8 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [findings-updated]
 
 permissions:
   contents: write
@@ -32,7 +34,7 @@ jobs:
       - name: Publish when the page has drifted
         run: |
           set -euo pipefail
-          pages="docs/index.html docs/challenge.html docs/security.html docs/repos.html"
+          pages="docs/index.html docs/challenge.html docs/leaderboard.html docs/security.html docs/repos.html"
           if git diff --quiet -- $pages; then
             echo "tracker: published pages already match the live record"
             exit 0
