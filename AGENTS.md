@@ -1,7 +1,7 @@
 # website (openOODA) — Public Documentation & Static Site Generator
 
 Public source for [https://openooda.org](https://openooda.org) (`@openOODA`), served via
-GitHub Pages from `docs/` (the sealed webroot). **v2.8.0** ships the canonical
+GitHub Pages from `docs/` (the sealed webroot). **v2.8.1** ships the canonical
 5-organization architecture: `@openOODA` (4 platform + `.github`), `@openOODA-core`
 (`11`), `@openOODA-system` (`29`), `@openOODA-apps` (`19`), `@openOODA-games` (`9`)
 = `68` product packages, `77` repositories total. The repository is a pure `.oo` conformance surface over the

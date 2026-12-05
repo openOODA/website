@@ -1,6 +1,6 @@
 # `@openOODA/website`
 
-Static website source for **[openooda.org](https://openooda.org)** (**v2.8.0**), served via GitHub Pages from [`docs/`](docs) with zero telemetry and a generated completion tracker ([`docs/index.html`](docs/index.html), [`docs/challenge.html`](docs/challenge.html)).
+Static website source for **[openooda.org](https://openooda.org)** (**v2.8.1**), served via GitHub Pages from [`docs/`](docs) with zero telemetry and a generated completion tracker ([`docs/index.html`](docs/index.html), [`docs/challenge.html`](docs/challenge.html)).
 
 ```sh
 make build && make test     # build bin/website + suites + site-gate
