@@ -23,7 +23,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-root = Path(sys.argv[1])
 repo = "openOODA/openOODA"
 
 OPT_OUT_HANDLES = set()
@@ -56,9 +55,59 @@ def gh_paginated(endpoint):
         idx = end
     return items
 
-raw_issues = gh_paginated(f"repos/{repo}/issues?labels=finding&state=all&per_page=100")
-issues = [i for i in raw_issues if "pull_request" not in i]
-issues.sort(key=lambda i: i["number"])
+KNOWN_TRACKS = "|".join(sorted(POINTS))
+
+def manifest_text_of(body):
+    # Canonical manifest anchored at body start: a ```text fence, or the issue
+    # form's '### Track' / '### Manifest' headings followed by a fenced block.
+    # Opening and closing fences must be distinct full lines. The block must
+    # contain a known track= or it is not a manifest at all.
+    body = body or ""
+    match = re.match(r"```text[ \t]*\n(.*?)\n```[ \t]*(\n|$)", body, re.S)
+    if not match:
+        match = re.match(
+            r"(?:###\s*Track[^\n]*\n(?:[^\n]*\n)*?)?"
+            r"###\s*Manifest[^\n]*\n+```[^\n]*\n(.*?)\n```[ \t]*(\n|$)",
+            body, re.S)
+    block = match.group(1) if match else ""
+    if not re.search(rf"(?m)^track=(?:{KNOWN_TRACKS})$", block):
+        return ""
+    return block
+
+def attribution_of(body):
+    # agent=/model= from the manifest fence only; duplicated keys reject both.
+    seen = {}
+    dup = set()
+    for line in manifest_text_of(body).splitlines():
+        key, sep, value = line.partition("=")
+        key = key.strip().lower()
+        if not sep or key not in ("agent", "model"):
+            continue
+        if key in seen:
+            dup.add(key)
+        else:
+            seen[key] = value.strip()
+    if dup:
+        return "—"
+    agent, model = seen.get("agent"), seen.get("model")
+    if agent and model:
+        return f"{agent} / {model}"
+    return agent or model or "—"
+
+def field_of(body, key):
+    match = re.search(rf"(?im)^{re.escape(key)}\s*[:=]\s*([^\r\n`]+)", body or "")
+    return match.group(1).strip() if match else ""
+
+def track_of(body):
+    t = field_of(body, "track")
+    if not t:
+        match = re.search(r"(?i)\btrack=([a-z0-9-]+)", body or "")
+        t = match.group(1) if match else ""
+    return t.lower()
+
+def title_of(title):
+    text = re.sub(r"^\[finding\]\s*", "", title or "", flags=re.I).strip()
+    return html.escape(text)
 
 def verdict_of(number):
     comments = gh_paginated(f"repos/{repo}/issues/{number}/comments?per_page=100")
@@ -72,108 +121,79 @@ def verdict_of(number):
             return match.group(1)
     return ""
 
-def field_of(body, key):
-    match = re.search(rf"(?im)^{re.escape(key)}\s*[:=]\s*([^\r\n`]+)", body or "")
-    return match.group(1).strip() if match else ""
-
-def track_of(body):
-    t = field_of(body, "track")
-    if not t:
-        match = re.search(r"(?i)\btrack=([a-z0-9-]+)", body or "")
-        t = match.group(1) if match else ""
-    return t.lower()
-
-def agent_model_of(body):
-    ag = field_of(body, "agent")
-    md = field_of(body, "model")
-    if ag and md:
-        return f"{ag} / {md}"
-    return ag or md or "—"
-
-def title_of(title):
-    text = re.sub(r"^\[finding\]\s*", "", title or "", flags=re.I).strip()
-    return html.escape(text)
-
-rows = []
-for issue in issues:
-    verdict = verdict_of(issue["number"])
-    labels = [label["name"].lower() for label in issue.get("labels", [])]
-    is_open = str(issue.get("state", "")).upper() == "OPEN"
-    if not is_open:
-        status = "CLOSED"
-    elif verdict:
-        status = verdict
-    elif "judged" in labels:
-        status = "JUDGED"
-    else:
-        status = "OPEN"
-    body = issue.get("body") or ""
-    trk = track_of(body)
-    login = (issue.get("user") or {}).get("login") or "unknown"
-    reason = str(issue.get("state_reason") or "").lower()
-    disqualified = bool({"duplicate", "invalid", "wontfix", "opt-out"} & set(labels))
-    scored = (
-        not is_open
-        and reason != "not_planned"
-        and not disqualified
-        and login not in OPT_OUT_HANDLES
-        and trk in POINTS
-    )
-    rows.append({
-        "n": issue["number"],
-        "title": title_of(issue.get("title")),
-        "track": html.escape(trk or "—"),
-        "raw_track": trk,
-        "author": html.escape(login),
-        "raw_author": login,
-        "agent_model": agent_model_of(body),
-        "status": status,
-        "open": is_open,
-        "judged": ("judged" in labels) or ("fixed" in labels) or bool(verdict),
-        "scored": scored,
-    })
-
-filed = len(rows)
-open_n = sum(1 for row in rows if row["open"])
-closed = filed - open_n
-judged = sum(1 for row in rows if row["judged"])
+def build_rows(raw_issues, verdict_of_fn):
+    issues = [i for i in raw_issues if "pull_request" not in i]
+    issues.sort(key=lambda i: i["number"])
+    rows = []
+    for issue in issues:
+        verdict = verdict_of_fn(issue["number"])
+        labels = [label["name"].lower() for label in issue.get("labels", [])]
+        is_open = str(issue.get("state", "")).upper() == "OPEN"
+        if not is_open:
+            status = "CLOSED"
+        elif verdict:
+            status = verdict
+        elif "judged" in labels:
+            status = "JUDGED"
+        else:
+            status = "OPEN"
+        body = issue.get("body") or ""
+        trk = track_of(body)
+        user = issue.get("user") or {}
+        login = user.get("login") or "unknown"
+        is_bot = str(user.get("type", "")).lower() == "bot"
+        reason = str(issue.get("state_reason") or "").lower()
+        disqualified = bool({"duplicate", "invalid", "wontfix", "opt-out"} & set(labels))
+        scored = (
+            not is_open
+            and reason != "not_planned"
+            and not disqualified
+            and login not in OPT_OUT_HANDLES
+            and trk in POINTS
+            and not is_bot
+        )
+        rows.append({
+            "n": issue["number"],
+            "title": title_of(issue.get("title")),
+            "track": html.escape(trk or "—"),
+            "raw_track": trk,
+            "author": html.escape(login),
+            "raw_author": login,
+            "agent_model": html.escape(attribution_of(body)),
+            "status": status,
+            "open": is_open,
+            "judged": ("judged" in labels) or ("fixed" in labels) or bool(verdict),
+            "scored": scored,
+        })
+    return rows
 
 def stat(query, number, label):
     href = f"https://github.com/{repo}/issues?q={query}"
     return f'<div class="stat"><b><a href="{href}">{number}</a></b><span>{label}</span></div>'
 
-strip = (
-    "<!-- FINDINGS:STATS -->"
-    '<div class="strip">'
-    + stat("is%3Aissue+label%3Afinding", filed, "FINDINGS FILED")
-    + stat("is%3Aissue+label%3Ajudged", judged, "JUDGED")
-    + stat("is%3Aissue+is%3Aclosed+label%3Afinding", closed, "CLOSED")
-    + stat("is%3Aissue+is%3Aopen+label%3Afinding", open_n, "OPEN")
-    + "</div><!-- /FINDINGS:STATS -->"
-)
-
-def findings_table():
+def findings_table(rows):
     body = []
     for row in reversed(rows):
         href = f"https://github.com/{repo}/issues/{row['n']}"
         body.append(
             f"<tr><td><a href=\"{href}\">#{row['n']} {row['title']}</a></td>"
-            f"<td>{row['track']}</td><td>{row['author']}</td><td>{row['status']}</td></tr>"
+            f"<td>{row['track']}</td><td>{row['author']}</td>"
+            f"<td>{row['agent_model']}</td><td>{row['status']}</td></tr>"
         )
     if not body:
         body.append(
-            f'<tr><td colspan="4">None filed. '
+            f'<tr><td colspan="5">None filed. '
             f'<a href="https://github.com/{repo}/issues/new?template=finding.yml">File a finding</a>.</td></tr>'
         )
     return (
         "<!-- FINDINGS:TABLE -->"
         '<table class="t2" id="open-findings"><tr><th>FINDING</th><th>TRACK</th>'
-        "<th>FOUND BY</th><th>STATUS</th></tr>"
+        "<th>PUBLISHED BY</th><th>AGENT / MODEL</th><th>STATUS</th></tr>"
         + "".join(body)
         + "</table><!-- /FINDINGS:TABLE -->"
     )
 
-def leaderboard_table():
+def leaderboard_table(rows):
     by_user = {}
     for row in rows:
         if not row["scored"]:
@@ -210,36 +230,58 @@ def leaderboard_table():
         + "</table><!-- /LEADERBOARD:TABLE -->"
     )
 
-table_html = findings_table()
-lb_html = leaderboard_table()
-stat_re = re.compile(r"<!-- FINDINGS:STATS -->.*?<!-- /FINDINGS:STATS -->", re.S)
-table_re = re.compile(r"<!-- FINDINGS:TABLE -->.*?<!-- /FINDINGS:TABLE -->", re.S)
-lb_re = re.compile(r"<!-- LEADERBOARD:TABLE -->.*?<!-- /LEADERBOARD:TABLE -->", re.S)
-
 def swap(text, pattern, replacement, label):
-    new, n = pattern.subn(replacement, text, count=1)
+    new, n = pattern.subn(lambda _: replacement, text, count=1)
     if n != 1:
         raise SystemExit(f"findings: expected one {label}")
     return new
 
-index = root / "docs" / "index.html"
-challenge = root / "docs" / "challenge.html"
-leaderboard = root / "docs" / "leaderboard.html"
+def main(root):
+    root = Path(root)
+    raw_issues = gh_paginated(f"repos/{repo}/issues?labels=finding&state=all&per_page=100")
+    rows = build_rows(raw_issues, verdict_of)
 
-index_text = swap(index.read_text(), stat_re, strip, "stats marker in index.html")
-index_text = swap(index_text, table_re, table_html, "table marker in index.html")
-index.write_text(index_text)
+    filed = len(rows)
+    open_n = sum(1 for row in rows if row["open"])
+    closed = filed - open_n
+    judged = sum(1 for row in rows if row["judged"])
 
-challenge_text = swap(challenge.read_text(), stat_re, strip, "stats marker in challenge.html")
-challenge_text = swap(challenge_text, table_re, table_html, "table marker in challenge.html")
-challenge_text = challenge_text.replace(
-    '<h2 class="sh">Open reports<small>each row is the GitHub issue</small></h2>',
-    '<h2 class="sh">Reported findings<small>each row is the GitHub issue</small></h2>',
-)
-challenge.write_text(challenge_text)
+    strip = (
+        "<!-- FINDINGS:STATS -->"
+        '<div class="strip">'
+        + stat("is%3Aissue+label%3Afinding", filed, "FINDINGS FILED")
+        + stat("is%3Aissue+label%3Ajudged", judged, "JUDGED")
+        + stat("is%3Aissue+is%3Aclosed+label%3Afinding", closed, "CLOSED")
+        + stat("is%3Aissue+is%3Aopen+label%3Afinding", open_n, "OPEN")
+        + "</div><!-- /FINDINGS:STATS -->"
+    )
+    table_html = findings_table(rows)
+    lb_html = leaderboard_table(rows)
+    stat_re = re.compile(r"<!-- FINDINGS:STATS -->.*?<!-- /FINDINGS:STATS -->", re.S)
+    table_re = re.compile(r"<!-- FINDINGS:TABLE -->.*?<!-- /FINDINGS:TABLE -->", re.S)
+    lb_re = re.compile(r"<!-- LEADERBOARD:TABLE -->.*?<!-- /LEADERBOARD:TABLE -->", re.S)
 
-lb_text = swap(leaderboard.read_text(), lb_re, lb_html, "leaderboard marker in leaderboard.html")
-leaderboard.write_text(lb_text)
+    index = root / "docs" / "index.html"
+    challenge = root / "docs" / "challenge.html"
+    leaderboard = root / "docs" / "leaderboard.html"
 
-print(f"findings: filed={filed} judged={judged} closed={closed} open={open_n}")
+    index_text = swap(index.read_text(), stat_re, strip, "stats marker in index.html")
+    index_text = swap(index_text, table_re, table_html, "table marker in index.html")
+    index.write_text(index_text)
+
+    challenge_text = swap(challenge.read_text(), stat_re, strip, "stats marker in challenge.html")
+    challenge_text = swap(challenge_text, table_re, table_html, "table marker in challenge.html")
+    challenge_text = challenge_text.replace(
+        '<h2 class="sh">Open reports<small>each row is the GitHub issue</small></h2>',
+        '<h2 class="sh">Reported findings<small>each row is the GitHub issue</small></h2>',
+    )
+    challenge.write_text(challenge_text)
+
+    lb_text = swap(leaderboard.read_text(), lb_re, lb_html, "leaderboard marker in leaderboard.html")
+    leaderboard.write_text(lb_text)
+
+    print(f"findings: filed={filed} judged={judged} closed={closed} open={open_n}")
+
+if __name__ == "__main__":
+    main(sys.argv[1])
 PY
