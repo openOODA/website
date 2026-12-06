@@ -66,15 +66,15 @@ fn wb_spot_m(px: Int, py: Int, tx: Int, ty: Int, rad: Int) -> Int {
 }
 
 fn wb_rip_m(px: Int, py: Int) -> Int {
-    let n: Int = oo_wasm_scratch_read_i32(65072);
+    let n: Int = ooda_wasm_scratch_read_i32(65072);
     let mut best: Int = 0;
     let mut i: Int = 0;
     while i < n && i < 6 {
         let base: Int = 65076 + i * 16;
-        let rx: Int = oo_wasm_scratch_read_i32(base);
-        let ry: Int = oo_wasm_scratch_read_i32(base + 4);
-        let age: Int = oo_wasm_scratch_read_i32(base + 8);
-        let max_r: Int = oo_wasm_scratch_read_i32(base + 12);
+        let rx: Int = ooda_wasm_scratch_read_i32(base);
+        let ry: Int = ooda_wasm_scratch_read_i32(base + 4);
+        let age: Int = ooda_wasm_scratch_read_i32(base + 8);
+        let max_r: Int = ooda_wasm_scratch_read_i32(base + 12);
         let inv: Int = 1000 - age;
         if inv > 0 {
             let rad: Int = (max_r * (1000 - (inv * inv * inv) / 1000000)) / 1000;
@@ -94,12 +94,12 @@ fn wb_rip_m(px: Int, py: Int) -> Int {
 
 fn wb_cell_code(c: Int, r: Int, sub_m: Int, t_ms: Int, cos_r: Int, wx: Int, wy: Int,
     is_word: Int) -> Int {
-    let cpx: Int = oo_wasm_scratch_read_i32(65032);
+    let cpx: Int = ooda_wasm_scratch_read_i32(65032);
     let px: Int = c * cpx;
     let py: Int = r * cpx;
-    let mact: Int = oo_wasm_scratch_read_i32(65068);
+    let mact: Int = ooda_wasm_scratch_read_i32(65068);
     let sm: Int = if mact != 0 {
-        wb_spot_m(px, py, oo_wasm_scratch_read_i32(65060), oo_wasm_scratch_read_i32(65064), 230)
+        wb_spot_m(px, py, ooda_wasm_scratch_read_i32(65060), ooda_wasm_scratch_read_i32(65064), 230)
     } else { 0 };
     let sw0: Int = wb_spot_m(px, py, wx, wy, 210);
     let sw: Int = (sw0 * (1000 - (sub_m * 650) / 1000)) / 1000;
@@ -126,19 +126,19 @@ fn wb_cell_code(c: Int, r: Int, sub_m: Int, t_ms: Int, cos_r: Int, wx: Int, wy: 
     return 16 + step;
 }
 
-export fn oo_ui_render_backdrop() -> Int {
-    oo_wasm_heap_reset();
-    let cpx: Int = oo_wasm_scratch_read_i32(65032);
-    let ox: Int = oo_wasm_scratch_read_i32(65036);
-    let oy: Int = oo_wasm_scratch_read_i32(65040);
-    let cols: Int = oo_wasm_scratch_read_i32(65044);
-    let rows: Int = oo_wasm_scratch_read_i32(65048);
+export fn ooda_ui_render_backdrop() -> Int {
+    ooda_wasm_heap_reset();
+    let cpx: Int = ooda_wasm_scratch_read_i32(65032);
+    let ox: Int = ooda_wasm_scratch_read_i32(65036);
+    let oy: Int = ooda_wasm_scratch_read_i32(65040);
+    let cols: Int = ooda_wasm_scratch_read_i32(65044);
+    let rows: Int = ooda_wasm_scratch_read_i32(65048);
     let total: Int = cols * rows;
     if cpx <= 0 || total <= 0 || total > 65024 { return 0; }
-    let sub_m: Int = oo_wasm_scratch_read_i32(65052);
-    let t_ms: Int = oo_wasm_scratch_read_i32(65056);
-    let w: Int = oo_wasm_scratch_read_i32(65024);
-    let h: Int = oo_wasm_scratch_read_i32(65028);
+    let sub_m: Int = ooda_wasm_scratch_read_i32(65052);
+    let t_ms: Int = ooda_wasm_scratch_read_i32(65056);
+    let w: Int = ooda_wasm_scratch_read_i32(65024);
+    let h: Int = ooda_wasm_scratch_read_i32(65028);
     let wx: Int = (w * (500 + (340 * wb_sin_milli((t_ms * 30558) / 1000000)) / 1000)) / 1000;
     let wy: Int = (h * (450 + (220 * wb_cos_milli((t_ms * 44818) / 1000000)) / 1000)) / 1000;
     let mut r: Int = 0;
@@ -151,7 +151,7 @@ export fn oo_ui_render_backdrop() -> Int {
             let wm_c: Int = (c * cpx - ox) / cpx;
             let is_w: Int = if in_wm_r && ui_wm_bit(wm_r, wm_c) == 1 { 1 } else { 0 };
             let code: Int = wb_cell_code(c, r, sub_m, t_ms, cos_r, wx, wy, is_w);
-            oo_wasm_scratch_write_u8(r * cols + c, code);
+            ooda_wasm_scratch_write_u8(r * cols + c, code);
             c = c + 1;
         }
         r = r + 1;

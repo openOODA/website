@@ -38,32 +38,32 @@ pub fn ui_wm_bit(r: Int, c: Int) -> Int {
     return (ui_wm_lo(r) >> (c - 43)) & 1;
 }
 
-export fn oo_ui_headline_count() -> Int {
+export fn ooda_ui_headline_count() -> Int {
     return 8;
 }
 
-export fn oo_ui_headline_next(cur: Int, seed: Int) -> Int {
+export fn ooda_ui_headline_next(cur: Int, seed: Int) -> Int {
     let mut x: Int = seed ^ (cur * 2685821657736338717 + 1013904223);
     if x < 0 { x = 0 - x; }
     let step: Int = (x % 7) + 1;
     return (cur + step) & 7;
 }
 
-export fn oo_ui_headline_text(idx: Int) -> Int {
-    oo_wasm_heap_reset();
+export fn ooda_ui_headline_text(idx: Int) -> Int {
+    ooda_wasm_heap_reset();
     let k: Int = idx & 7;
-    if k == 0 { return oo_wasm_scratch_write_str("Fail-Closed by Design"); }
-    if k == 1 { return oo_wasm_scratch_write_str("Zero Ambient Authority"); }
-    if k == 2 { return oo_wasm_scratch_write_str("Every Effect Needs a Capability"); }
-    if k == 3 { return oo_wasm_scratch_write_str("Systems + Crypto + AI Unified"); }
-    if k == 4 { return oo_wasm_scratch_write_str("Conservation of Authority"); }
-    if k == 5 { return oo_wasm_scratch_write_str("Born With No Privileges"); }
-    if k == 6 { return oo_wasm_scratch_write_str("5 Orgs, 68 Packages, 77 Repos"); }
-    return oo_wasm_scratch_write_str("Verifiable Proof Over Trust");
+    if k == 0 { return ooda_wasm_scratch_write_str("Fail-Closed by Design"); }
+    if k == 1 { return ooda_wasm_scratch_write_str("Zero Ambient Authority"); }
+    if k == 2 { return ooda_wasm_scratch_write_str("Every Effect Needs a Capability"); }
+    if k == 3 { return ooda_wasm_scratch_write_str("Systems + Crypto + AI Unified"); }
+    if k == 4 { return ooda_wasm_scratch_write_str("Conservation of Authority"); }
+    if k == 5 { return ooda_wasm_scratch_write_str("Born With No Privileges"); }
+    if k == 6 { return ooda_wasm_scratch_write_str("5 Orgs, 68 Packages, 77 Repos"); }
+    return ooda_wasm_scratch_write_str("Verifiable Proof Over Trust");
 }
 
-export fn oo_ui_render_wordmark(ar: Int, ag: Int, ab: Int) -> Int {
-    oo_wasm_heap_reset();
+export fn ooda_ui_render_wordmark(ar: Int, ag: Int, ab: Int) -> Int {
+    ooda_wasm_heap_reset();
     let hr: Int = if ar + 60 > 255 { 255 } else { ar + 60 };
     let hg: Int = if ag + 60 > 255 { 255 } else { ag + 60 };
     let hb: Int = if ab + 60 > 255 { 255 } else { ab + 60 };
@@ -74,12 +74,12 @@ export fn oo_ui_render_wordmark(ar: Int, ag: Int, ab: Int) -> Int {
             let off: Int = (r * 86 + c) * 4;
             let on: Int = ui_wm_bit(r, c);
             if on == 1 {
-                oo_wasm_scratch_write_u8(off, if c >= 39 { hr } else { ar });
-                oo_wasm_scratch_write_u8(off + 1, if c >= 39 { hg } else { ag });
-                oo_wasm_scratch_write_u8(off + 2, if c >= 39 { hb } else { ab });
-                oo_wasm_scratch_write_u8(off + 3, 255);
+                ooda_wasm_scratch_write_u8(off, if c >= 39 { hr } else { ar });
+                ooda_wasm_scratch_write_u8(off + 1, if c >= 39 { hg } else { ag });
+                ooda_wasm_scratch_write_u8(off + 2, if c >= 39 { hb } else { ab });
+                ooda_wasm_scratch_write_u8(off + 3, 255);
             } else {
-                oo_wasm_scratch_write_i32(off, 0);
+                ooda_wasm_scratch_write_i32(off, 0);
             }
             c = c + 1;
         }

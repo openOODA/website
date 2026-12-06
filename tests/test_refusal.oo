@@ -31,7 +31,7 @@ fn t_refuse(fs: &FsReadCap) -> Int {
     let deadsrc: String = "<img src=\"/assets/nosuch.png\">";
     p = t_expect(!site_refs_ok(fs, deadsrc), "dead src ref refused", p);
     p = t_expect(!site_refs_ok(fs, "<a href=\"/" + ".." + "\">x</a>"), "traversal ref refused", p);
-    let r: Result[String, String] = oo_read_file(fs, ".." + "/.." + "/etc/" + "passwd");
+    let r: Result[String, String] = ooda_read_file(fs, ".." + "/.." + "/etc/" + "passwd");
     p = t_expect(r.is_err(), "traversal read refused", p);
     let beacon: String = "<script defer src=\"https://static.cloudflareinsights" +
         ".com/beacon.min.js\"></script>";

@@ -34,7 +34,7 @@ LICENSE     project license
 Makefile    build / test / verify / site-gate / clean (bin/website, .ooda-cache/)
 anchor.oo   root facade — re-exports the conformance checker
 cli/
-  main.oo   `website check|about` verbs; FsRead-only, exit-2 refusals, ootheme frame
+  main.oo   `website check|about` verbs; FsRead-only, exit-2 refusals, ooda-theme frame
 core/
   site_check.oo   refs/anchors/integrity/zero-telemetry fold over docs/
   wasm/           pure-.oo Wasm32 interactive UI engine compiled to docs/js/site_ui.wasm
@@ -113,4 +113,4 @@ reference points at, so they cut the query before looking for it.
 root entries except the documented LICENSE companion · `16` min lines/file · `32` caps & 32-char names · `64` lines/fn ·
 `128` chars/line · `256` lines/file. Relative string imports only; no `if`/`while`
 parens; no struct trailing commas; Academy header on every `.oo` page; always reuse
-`ooda-standard` (`str.oo`, `sec/hash/sha256.oo`, `app/ui/ootheme.oo`) — never duplicate helpers.
+`ooda-standard` (`str.oo`, `sec/hash/sha256.oo`, `app/ui/ooda-theme.oo`) — never duplicate helpers.
