@@ -3,14 +3,14 @@
 // Logline: Dispatch `website check` and `website about` under an explicit FsReadCap so the docs/
 //          zero-telemetry conformance gate runs as a native capability-bounded binary.
 // Setup: Imports core/site_check.oo for the conformance fold and the canonical ooda-standard
-//        ootheme palette engine for framed verdict output; every refusal exits 2 (fail-closed).
+//        ooda-theme palette engine for framed verdict output; every refusal exits 2 (fail-closed).
 // Beats:
 //   1. `website check` runs site_repo_ok over docs/ and prints the framed PASS/REFUSAL verdict.
 //   2. `website about` prints the canonical five-field card; --json emits the machine form.
 //   3. Unknown verbs, flags, and refused checks exit 2 with zero ambient authority.
 
 import "core/site_check.oo";
-import "ooda-standard/core/app/ui/ootheme.oo";
+import "ooda-standard/core/app/ui/theme.oo";
 import "ooda-standard/core/app/feedback_grp/fb_schema.oo";
 import "ooda-standard/core/app/feedback_grp/fb_cli.oo";
 
@@ -34,9 +34,9 @@ pub fn site_about_json() -> String {
 fn site_check_run(fs: &FsReadCap) -> Int {
     let ok: Bool = site_repo_ok(fs);
     let status: String = if ok { "PASS" } else { "REFUSAL" };
-    let p: OoThemePalette = ootheme_resolve("ooda-dark");
-    if ootheme_verify(p) {
-        println(ootheme_tui_frame(p, "website", "2.8.2", "site-gate", status));
+    let p: ThemePalette = theme_resolve("ooda-dark");
+    if theme_verify(p) {
+        println(theme_tui_frame(p, "website", "2.8.2", "site-gate", status));
     }
     if ok { println("site check verdict=PASS telemetry_free=1");
     return 0; }

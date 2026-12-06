@@ -51,7 +51,7 @@ pub fn site_refs_ok(fs: &FsReadCap, html: String) -> Bool {
                 let h_at: Int = str_index_of(r, "#");
                 let at: Int = if h_at >= 0 && (q_at < 0 || h_at < q_at) { h_at } else { q_at };
                 let clean: String = if at >= 0 { byte_slice(r, 0, at) } else { r };
-                if !oo_path_exists(fs, "docs" + clean) { return false; }
+                if !ooda_path_exists(fs, "docs" + clean) { return false; }
                 n = n + 1;
             }
             if str_starts_with(r, "#") && !site_anchor_ok(html, r) { return false; }
@@ -123,19 +123,19 @@ pub fn site_telemetry_free(src: String) -> Bool {
 
 pub fn site_tree_free(fs: &FsReadCap, dir: String, depth: Int) -> Bool {
     if depth > 4 { return true; }
-    let entries: List[String] = oo_fs_read_dir(fs, dir);
+    let entries: List[String] = ooda_fs_read_dir(fs, dir);
     let mut i: Int = 0;
     while i < list_len(entries) {
         let name: String = list_get(entries, i);
         let path: String = dir + "/" + name;
-        let isd: Bool = oo_fs_is_dir(fs, path);
+        let isd: Bool = ooda_fs_is_dir(fs, path);
         let pg: Bool = str_ends_with(name, ".html") || str_ends_with(name, ".js") ||
             str_ends_with(name, ".svg") || str_ends_with(name, ".css");
         if name != "." && name != ".." && !str_starts_with(name, ".") && isd && depth < 4 {
             if !site_tree_free(fs, path, depth + 1) { return false; }
         }
         if name != "." && name != ".." && !isd && pg {
-            let r: Result[String, String] = oo_read_file(fs, path);
+            let r: Result[String, String] = ooda_read_file(fs, path);
             if r.is_err() { return false; }
             let s: String = match r { Ok(v) => v, Err(_) => "" };
             if !site_telemetry_free(s) { return false; }
@@ -146,18 +146,18 @@ pub fn site_tree_free(fs: &FsReadCap, dir: String, depth: Int) -> Bool {
 }
 
 pub fn site_repo_ok(fs: &FsReadCap) -> Bool {
-    let hr: Result[String, String] = oo_read_file(fs, "docs/index.html");
+    let hr: Result[String, String] = ooda_read_file(fs, "docs/index.html");
     if hr.is_err() { return false; }
     let html: String = match hr { Ok(s) => s, Err(_) => "" };
     if chars_len(sha256_hex(html)) != 64 { return false; }
     if !site_refs_ok(fs, html) { return false; }
     if !site_tree_free(fs, "docs", 0) { return false; }
-    let cr: Result[String, String] = oo_read_file(fs, "docs/CNAME");
+    let cr: Result[String, String] = ooda_read_file(fs, "docs/CNAME");
     if cr.is_err() { return false; }
     let cname: String = match cr { Ok(s) => s, Err(_) => "" };
     if str_trim(cname) != "openooda.org" { return false; }
-    if !oo_path_exists(fs, "docs/install.sh") { return false; }
-    let wr: Result[String, String] = oo_read_file(fs, "docs/js/site_ui.wasm");
+    if !ooda_path_exists(fs, "docs/install.sh") { return false; }
+    let wr: Result[String, String] = ooda_read_file(fs, "docs/js/site_ui.wasm");
     if wr.is_err() { return false; }
     let wb: String = match wr { Ok(s) => s, Err(_) => "" };
     if bytes_len(wb) < 8 || byte_at(wb, 0) != 0 || byte_at(wb, 1) != 97 { return false; }
