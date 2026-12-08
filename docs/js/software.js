@@ -153,8 +153,8 @@
             '<h3>Additional Information</h3>' +
             '<div class="sw-spec-row">' +
               '<strong>Category:</strong> ' + esc(p.lane) + '<br>' +
-              '<strong>Intents:</strong> ' + esc(p.intents || "—") + '<br>' +
-              '<strong>Verbs:</strong> ' + esc(p.verbs || "—") + '<br>' +
+              '<strong>Intents:</strong> ' + esc((p.intents || "—").split(",").join(", ")) + '<br>' +
+              '<strong>Verbs:</strong> ' + esc((p.verbs || "—").split(",").join(", ")) + '<br>' +
               '<strong>Verification:</strong> 8-hat quorum + SHA-256 release hub' +
             '</div>' +
           '</div>' +
