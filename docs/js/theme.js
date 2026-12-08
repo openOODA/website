@@ -152,8 +152,8 @@
   }
 
   function mountNavControls() {
-    const nav = document.querySelector(".nav-links");
-    if (!nav || document.getElementById("ot-trigger")) return;
+    const foot = document.querySelector(".site-foot");
+    if (!foot || document.getElementById("ot-trigger")) return;
     const ctl = document.createElement("span");
     ctl.className = "theme-ctl";
     const t = byId[currentId] || THEMES[0];
@@ -162,7 +162,7 @@
         '<span class="theme-dot"></span><span id="ot-cur-label">' + t.slug + ' (' + t.mode + ')</span>' +
       '</button>' +
       '<button type="button" class="theme-shuffle" id="ot-shuffle" title="Randomize theme & 16-bit wallpaper">&#x21bb;</button>';
-    nav.appendChild(ctl);
+    foot.appendChild(ctl);
     document.getElementById("ot-trigger").onclick = openStudio;
     document.getElementById("ot-shuffle").onclick = shuffleTheme;
   }
