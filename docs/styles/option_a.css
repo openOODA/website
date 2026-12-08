@@ -937,3 +937,156 @@ section.sec {
   border-radius: 4px;
   border: 1px solid var(--border);
 }
+
+/* Web ooda-software Software Center */
+.sw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sw-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sw-tab {
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  background: var(--card2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.sw-tab:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.sw-tab.on {
+  background: var(--cyan);
+  color: var(--bg);
+  border-color: var(--cyan);
+}
+
+.sw-search {
+  flex: 1 1 220px;
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: var(--code-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.sw-count {
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 960px) {
+  .sw-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .sw-grid { grid-template-columns: 1fr; }
+}
+
+.sw-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sw-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sw-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--cyan);
+}
+
+.sw-head .tag {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.sw-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.sw-caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sw-cap {
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--card2);
+  color: var(--green);
+  border: 1px solid var(--border);
+}
+
+.sw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.sw-btn {
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sw-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.sw-btn.pri {
+  background: var(--cyan);
+  color: var(--bg);
+  border-color: var(--cyan);
+}
