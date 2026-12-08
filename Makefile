@@ -169,7 +169,7 @@ site-gate:
 		| grep '^/' \
 		| sed -E 's/[?#].*$$//' \
 		| while read -r ref; do \
-			test -f "docs$$ref" || { echo "ERR broken asset ref: $$ref"; exit 1; }; \
+			if [ "$$ref" = "/" ]; then test -f "docs/index.html"; else test -f "docs$$ref"; fi || { echo "ERR broken asset ref: $$ref"; exit 1; }; \
 		done; \
 	for o in openOODA openOODA-core openOODA-system openOODA-apps openOODA-games; do \
 		test -f "docs/assets/brand/$$o.svg" || { echo "ERR missing $$o.svg"; exit 1; }; \
