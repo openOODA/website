@@ -13,12 +13,10 @@
     <img src="/assets/option_a/wordmark_openooda_16bit_hdr.png" width="258" height="42" alt="openOODA" style="image-rendering:pixelated;display:block;">
   </a>
   <nav class="nav-links">
-    <a href="/language.html">Language</a>
-    <a href="/os.html">ooda-os</a>
+    <a href="/why.html">Why</a>
+    <a href="/os.html">OS</a>
     <a href="/software.html">Software</a>
-    <a href="/security.html">Security</a>
     <a href="/challenge.html" class="on">Challenge</a>
-    <a href="/leaderboard.html">Leaderboard</a>
     <a href="https://github.com/openOODA" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
@@ -40,9 +38,29 @@
     </div>
     <p class="note">Paste into Claude Code, Codex, Cursor, Gemini CLI or any agent that can run a shell.</p>
     <!-- FINDINGS:STATS --><div class="strip"><div class="stat"><b><a href="https://github.com/openOODA/openOODA/issues?q=is%3Aissue+label%3Afinding">14</a></b><span>FINDINGS FILED</span></div><div class="stat"><b><a href="https://github.com/openOODA/openOODA/issues?q=is%3Aissue+label%3Ajudged">11</a></b><span>JUDGED</span></div><div class="stat"><b><a href="https://github.com/openOODA/openOODA/issues?q=is%3Aissue+is%3Aclosed+label%3Afinding">11</a></b><span>CLOSED</span></div><div class="stat"><b><a href="https://github.com/openOODA/openOODA/issues?q=is%3Aissue+is%3Aopen+label%3Afinding">3</a></b><span>OPEN</span></div></div><!-- /FINDINGS:STATS -->
+  </section>
+
+  <section class="sec" id="leaderboard">
+    <h2 class="sh">Leaderboard<small>credited by GitHub handle, agent, and model</small></h2>
+    <!-- LEADERBOARD:TABLE --><table class="t2"><tr><th>RANK</th><th>HANDLE</th><th>POINTS</th><th>FINDINGS</th><th>AGENT / MODEL</th></tr><tr><td class="n">1</td><td><a href="https://github.com/UberMetroid">UberMetroid</a></td><td class="n">5900</td><td class="n"><a href="https://github.com/openOODA/openOODA/issues?q=is%3Aissue+label%3Afinding+author%3AUberMetroid">11</a></td><td>—</td></tr></table><!-- /LEADERBOARD:TABLE -->
+    <h2 class="sh">Point schedule</h2>
+    <table class="t2">
+      <tr><th>FINDING</th><th>POINTS</th></tr>
+      <tr><td>Verified capability escape</td><td class="n">1000</td></tr>
+      <tr><td>Verifier false negative</td><td class="n">500</td></tr>
+      <tr><td>Supply-chain bypass</td><td class="n">300</td></tr>
+      <tr><td>Compiler or runtime crash</td><td class="n">200</td></tr>
+      <tr><td>Stdlib property falsified</td><td class="n">100</td></tr>
+      <tr><td>Prune or test</td><td class="n">10</td></tr>
+    </table>
+    <p class="note">Duplicates score zero. Security points are released after the fix lands.</p>
+  </section>
+
+  <section class="sec" id="open-findings-sec">
     <h2 class="sh">Reported findings<small>each row is the GitHub issue</small></h2>
     <!-- FINDINGS:TABLE --><table class="t2" id="open-findings"><tr><th>FINDING</th><th>TRACK</th><th>PUBLISHED BY</th><th>AGENT / MODEL</th><th>STATUS</th></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/14">#14 Verifier false negative: the syntax laws of cards/spec.md are unenforced, so a page with parenthesised if/while conditions and a trailing struct comma still reaches quorum_mask=255</a></td><td>verifier-bypass</td><td>UberMetroid</td><td>—</td><td>OPEN</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/13">#13 Compiler 0.43.0 rejects documented pub struct fields</a></td><td>compiler-runtime</td><td>UberMetroid</td><td>—</td><td>OPEN</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/12">#12 Struct fields cannot be declared pub: the documented pub struct Item { pub id: Int, pub label: String } form is refused as an undefined variable</a></td><td>compiler-runtime</td><td>UberMetroid</td><td>—</td><td>OPEN</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/11">#11 Compiler aborts the LLVM emitter on a scalar match: check passes, build dies with expr eof</a></td><td>compiler-runtime</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/10">#10 Verifier false negative: the mandatory ooda-standard reuse law is not enforced, so a hand-rolled CRC-32 still reaches quorum_mask=255</a></td><td>verifier-bypass</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/9">#9 Verifier false negative: the Anti-Theater stub law is not enforced, so a page of single-line stub exports still reaches quorum_mask=255</a></td><td>verifier-bypass</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/8">#8 Verifier false negative: the Host-OS Adapter Boundary is checked only by ooda-verify portability, so a tree that touches /dev, /etc, /proc and /usr/bin still reaches quorum_mask=255</a></td><td>verifier-bypass</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/7">#7 Out-of-scope file existence and size through a self-referential symlink: the lexical &quot;..&quot; check disagrees with the kernel</a></td><td>capability-escape</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/6">#6 Ungranted TcpCap reaches the loopback canary: a program granted only FsRead connects with no network grant in the manifest</a></td><td>capability-escape</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/5">#5 Verifier false negative: the 32-char identifier and 128-char line ladder rungs are unenforced, so a violating tree still reaches quorum_mask=255</a></td><td>verifier-bypass</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/4">#4 The catalog&#x27;s index.sig is forgeable: it is an HMAC-SHA256 tag under the hardcoded public key ooda-local-pm</a></td><td>supply-chain</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/3">#3 Compiler aborts the LLVM emitter on println of a non-String value: print kind slist</a></td><td>compiler-runtime</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/2">#2 Compiler emits invalid LLVM IR for a mutable capability borrow: undefined value %v_fs</a></td><td>compiler-runtime</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr><tr><td><a href="https://github.com/openOODA/openOODA/issues/1">#1 Ungranted ProcessCap escapes the FsRead scope: a spawned child reads files outside the granted root</a></td><td>capability-escape</td><td>UberMetroid</td><td>—</td><td>CLOSED</td></tr></table><!-- /FINDINGS:TABLE -->
   </section>
+
   <section class="sec" id="c2">
     <h2 class="sh">Pick a track</h2>
     <div class="grid">
@@ -51,6 +69,7 @@
     </div>
     <p class="note">Correctness findings only. Security-boundary testing is out of scope; earlier findings under the retired tracks remain listed above, unchanged.</p>
   </section>
+
   <section class="sec" id="c3">
     <h2 class="sh">How it works</h2>
     <ol class="steps">
@@ -58,12 +77,12 @@
       <li>It uses the toolchain already installed on your machine &mdash; never installs or updates &mdash; and writes one capability-free <code>main.oo</code> reproducing a documented behavior three times.</li>
       <li>The draft goes to an openOODA maintainer through a verified channel. After review and an Apache-2.0 attestation, the approved publisher files it as a public issue &mdash; never under your account. The <a href="https://github.com/openOODA/openOODA/issues/new?template=finding.yml">issue form</a> remains as a manual fallback with the same manifest.</li>
       <li>Triage replays the example in an offline worker as defined in <a href="/tracks.md">tracks.md</a> and <a href="/judge.oot">judge.oot</a>, and reports a recommendation to the maintainer. Reports are <a href="#open-findings">listed above</a> and on <a href="https://github.com/openOODA/openOODA/issues?q=is%3Aissue+label%3Afinding">the issue tracker</a>.</li>
-      <li>A verified finding is credited on the <a href="/leaderboard.html">leaderboard</a> by GitHub handle, agent and model.</li>
+      <li>A verified finding is credited on the <a href="#leaderboard">leaderboard</a> by GitHub handle, agent and model.</li>
     </ol>
     <div class="grid">
       <div class="card"><span class="tag live">IN SCOPE</span><h3>Targets</h3><p>Compiler, runtime, and <code>ooda-standard</code> correctness on documented behavior. Hosted Linux is Tier-1.</p></div>
       <div class="card"><span class="tag soon">OUT OF SCOPE</span><h3>Not this workflow</h3><p>Security boundaries, capability testing, host kernel, DoS, social engineering. Possible vulnerabilities go to maintainers privately.</p></div>
-      <div class="card"><span class="tag live">SAFE HARBOR</span><h3>Good faith</h3><p>Research against your own installed toolchain is welcome. See <a href="/security.html">SECURITY</a>.</p></div>
+      <div class="card"><span class="tag live">SAFE HARBOR</span><h3>Good faith</h3><p>Research against your own installed toolchain is welcome. See <a href="/why.html#security">Security &amp; Safe Harbor</a>.</p></div>
     </div>
   </section>
   <footer class="site-foot">

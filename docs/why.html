@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why // openOODA</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles/option_a.css">
+</head>
+<body>
+<header class="nav">
+  <a href="https://openooda.org/" class="brand">
+    <img src="/assets/option_a/wordmark_openooda_16bit_hdr.png" width="258" height="42" alt="openOODA" style="image-rendering:pixelated;display:block;">
+  </a>
+  <nav class="nav-links">
+    <a href="/why.html" class="on">Why</a>
+    <a href="/os.html">OS</a>
+    <a href="/software.html">Software</a>
+    <a href="/challenge.html">Challenge</a>
+    <a href="https://github.com/openOODA" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<section class="sub-hero">
+  <div class="sub-hero-inner">
+    <p class="eyebrow">WHY OPENOODA</p>
+    <h1>Authority is a value</h1>
+    <p class="lead">A 64-bit systems language and operating system where ambient authority does not exist. Functions receive capability tokens and can only narrow them.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="g1">
+    <div class="codeblock"><pre>pub fn main(fr: &amp;FsReadCap, args: List[String]) -&gt; Result[Int, String] {
+    let path: String = list_get(&amp;args, 0);
+    let body: String = match fs_read_file(fr, path) { Ok(s) =&gt; s, Err(e) =&gt; e };
+    println(body);
+    return Ok(0);
+}</pre></div>
+    <p class="note">This example declares an <code>&amp;FsReadCap</code> capability &mdash; without an explicit token, filesystem, network, process, and hardware calls do not compile.</p>
+  </section>
+
+  <section class="sec" id="g2">
+    <h2 class="sh">What you get</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag live">LIVE</span>
+        <h3>Self-hosting compiler</h3>
+        <p><code>S1 == S2</code> fixed point, lowered directly to Linux ELF64, Win64 PE32+, wasm32, UEFI, and bare metal.</p>
+      </div>
+      <div class="card">
+        <span class="tag live">LIVE</span>
+        <h3>Zero-GC runtime</h3>
+        <p>Pure <code>.oo</code>. Guarded slabs, generational arenas, Landlock jail, and audit-ring traps.</p>
+      </div>
+      <div class="card">
+        <span class="tag live">LIVE</span>
+        <h3>Batteries included</h3>
+        <p><code>ooda-standard</code>: math, collections, crypto, PQC, filesystem, networking, and hardware &mdash; all capability-gated.</p>
+      </div>
+    </div>
+
+    <div class="terminal-install-box">
+      <div class="install-cmd-wrap">
+        <span class="install-prompt">sys@openooda:~#</span>
+        <code class="install-code" id="lang-cmd">curl -fsSL https://openooda.org/install.sh | bash</code>
+      </div>
+      <button type="button" class="copy-action-btn" onclick="copySnippet('lang-cmd', this)">[ COPY INSTALL ]</button>
+    </div>
+    <div class="terminal-install-box">
+      <div class="install-cmd-wrap">
+        <span class="install-prompt">sys@openooda:~#</span>
+        <code class="install-code" id="lang-oo-cmd">curl -fsSL https://openooda.org/install.oo | bash</code>
+      </div>
+      <button type="button" class="copy-action-btn" onclick="copySnippet('lang-oo-cmd', this)">[ COPY .OO ]</button>
+    </div>
+  </section>
+
+  <section class="sec" id="security">
+    <h2 class="sh">Security &amp; Guarantees<small>claims, boundaries, and receipts</small></h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag live">PUBLIC</span>
+        <h3>Threat model</h3>
+        <p><a href="https://github.com/openOODA/openOODA/blob/master/THREAT_MODEL.md" target="_blank" rel="noopener">THREAT_MODEL.md</a> defines what the stack defeats and what is out of scope.</p>
+      </div>
+      <div class="card">
+        <span class="tag live">VERIFIED</span>
+        <h3>Signed releases &amp; 8-hat quorum</h3>
+        <p>Every binary and ISO on the <a href="https://github.com/openOODA/install/releases/tag/hub" target="_blank" rel="noopener">release hub</a> passes <code>ooda-verify</code> and ships with <code>.sig</code> &amp; <code>SHA256SUMS</code>.</p>
+      </div>
+      <div class="card">
+        <span class="tag live">PRIVATE</span>
+        <h3>Advisories &amp; safe harbor</h3>
+        <p>Report vulnerabilities via <a href="https://github.com/openOODA/openOODA/security/advisories/new" target="_blank" rel="noopener">private advisory</a>. Good-faith research is covered under <a href="https://github.com/openOODA/openOODA/blob/master/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <span>&copy; openOODA contributors &middot; Apache-2.0 with LLVM exception &middot; Zero telemetry</span>
+  </footer>
+</main>
+<script src="/js/copy.js"></script>
+<script src="/js/theme.js"></script>
+</body>
+</html>
