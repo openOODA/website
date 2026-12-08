@@ -1,4 +1,28 @@
 /* base.css — Theme Tokens, Header Frame, Canvas Backdrop & Dock Chrome */
+@font-face {
+  font-family: "Boyd Sans";
+  src: url("/assets/fonts/BoydSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Boyd Mono";
+  src: url("/assets/fonts/BoydMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Boyd Display";
+  src: url("/assets/fonts/BoydDisplay-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-deep: #06080b;
   --bg-window: rgba(9, 12, 18, 0.84);
@@ -41,7 +65,7 @@
   --ooda-fx: subtle;
   --ooda-scanline-alpha: 0.03;
 
-  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas,
+  --font-mono: "Boyd Mono", ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas,
     "Liberation Mono", Courier, monospace;
 }
 
@@ -59,7 +83,7 @@ body {
 body.terminal-body {
   background: var(--bg-deep);
   color: var(--text-primary);
-  font-family: var(--font-mono);
+  font-family: "Boyd Sans", var(--font-mono);
   line-height: 1.6;
   overflow: hidden;
   position: relative;

@@ -1,0 +1,338 @@
+@font-face {
+  font-family: "Boyd Sans";
+  src: url("/assets/fonts/BoydSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Boyd Mono";
+  src: url("/assets/fonts/BoydMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Boyd Display";
+  src: url("/assets/fonts/BoydDisplay-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Boyd Symbols";
+  src: url("/assets/fonts/BoydSymbols-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0b0e14;
+  --card: #131824;
+  --card2: #192030;
+  --border: #263047;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #7dcfff;
+  --green: #9ece6a;
+  --accent: #7aa2f7;
+  --purple: #bb9af7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Boyd Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Boyd Display", "Boyd Sans", ui-sans-serif, sans-serif;
+}
+
+code, pre, .cli-box, .copy-btn {
+  font-family: "Boyd Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.nav {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.92rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a.on {
+  color: var(--cyan);
+}
+
+.hero {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(11, 14, 20, 0.45) 0%, rgba(11, 14, 20, 0.94) 100%),
+    url("/assets/option_a/bg_16bit_hero.png") center/cover no-repeat;
+  image-rendering: pixelated;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 20px 52px;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.wordmark {
+  display: block;
+  margin: 0 auto 14px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.tagline {
+  font-size: 1.18rem;
+  color: #dbeafe;
+  margin: 0 auto 24px;
+  max-width: 700px;
+  font-weight: 500;
+}
+
+.dl-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto 18px;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .dl-row { grid-template-columns: 1fr; }
+}
+
+.dl-card {
+  background: rgba(19, 24, 36, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  backdrop-filter: blur(6px);
+}
+
+.dl-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  color: var(--cyan);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dl-card p {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.ver-tag {
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  color: var(--green);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: var(--card2);
+  color: var(--text);
+}
+
+.btn.pri {
+  background: var(--cyan);
+  color: #07090e;
+  border-color: var(--cyan);
+}
+
+.btn.sec {
+  background: rgba(158, 206, 106, 0.16);
+  color: var(--green);
+  border-color: rgba(158, 206, 106, 0.45);
+}
+
+.cli-box {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(7, 9, 14, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  color: var(--green);
+}
+
+.copy-btn {
+  background: var(--card2);
+  color: var(--cyan);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  border-color: var(--cyan);
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px 44px;
+}
+
+.sec-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 860px) {
+  .shots { grid-template-columns: 1fr; }
+}
+
+.shot {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.shot img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.shot span {
+  display: block;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.shot strong {
+  color: var(--text);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 860px) {
+  .pillars { grid-template-columns: 1fr; }
+}
+
+.pil {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.pil h4 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  color: var(--accent);
+}
+
+.pil p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-foot {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.foot-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.foot-links a:hover {
+  color: var(--cyan);
+}
