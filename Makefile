@@ -24,7 +24,7 @@ BIN := bin/website
 WASM := docs/js/site_ui.wasm
 TBIN := .ooda-cache/test_functional
 TBIN2 := .ooda-cache/test_refusal
-SRC := $(shell find . -name '*.oo' -not -path './.git/*' -not -path './bin/*' -not -path './dist/*' -not -path './.ooda-cache/*' | sort)
+SRC := $(shell find . -name '*.oo' -not -path './.git/*' -not -path './bin/*' -not -path './dist/*' -not -path './.ooda-cache/*' -not -path './docs/*' | sort)
 WASM_SRC := $(sort $(wildcard core/wasm/*.oo))
 
 ENV := OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(RESOLVED_COMP) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT) OODA_NO_JAIL=1
@@ -51,7 +51,7 @@ $(BIN): $(SRC)
 
 line-cap:
 	@violations=0; \
-	for f in $$(find . -name "*.oo" -o -name "*.oot" | grep -v "/.git/" | grep -v "/bin/" | grep -v "/dist/" | grep -v "/.ooda-cache/"); do \
+	for f in $$(find . -name "*.oo" -o -name "*.oot" | grep -v "/.git/" | grep -v "/bin/" | grep -v "/dist/" | grep -v "/.ooda-cache/" | grep -v "/docs/"); do \
 		n=$$(wc -l < "$$f"); \
 		if [ $$n -gt 256 ]; then \
 			echo "VIOLATION: $$f = $$n lines (exceeds 256)"; violations=$$((violations+1)); \
@@ -82,7 +82,7 @@ file-law:
 
 academy:
 	@failures=0; \
-	for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./bin/*" -not -path "./dist/*" -not -path "./.ooda-cache/*"); do \
+	for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./bin/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" -not -path "./docs/*"); do \
 		header=$$(head -7 "$$f"); \
 		missing=""; \
 		echo "$$header" | grep -q "^// # "        || missing="$$missing title"; \
@@ -108,14 +108,14 @@ density:
 	echo "PASS: directory density (<= 8 pages per directory) holds"
 
 vocab:
-	@if grep -riE "sovereign|Pillar [0-9]|moonshot|dogfight|bootstrap|Stage [0-9]" --include="*.oo" --include="*.oot" . ; then \
+	@if grep -riE "sovereign|Pillar [0-9]|moonshot|dogfight|bootstrap|Stage [0-9]" --include="*.oo" --include="*.oot" --exclude-dir=docs . ; then \
 		echo "FAIL: banned vocabulary found"; exit 1; \
 	fi; \
 	echo "PASS: vocabulary check holds"
 
 shape:
 	@mkdir -p .ooda-cache; : > .ooda-cache/shape.now; \
-	for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" -not -path "./bin/*"); do \
+	for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" -not -path "./bin/*" -not -path "./docs/*"); do \
 		awk '/^[[:space:]]*((pub|export)[[:space:]]+)?fn[[:space:]]/ { if (started) { len = NR - start; if (len > 64) print "FNLEN|$$f|" fn "|" len } started = 1; start = NR; if ($$1 == "pub" || $$1 == "export") fn = $$3; else fn = $$2; gsub(/\(.*/, "", fn) } END { if (started) { len = NR - start + 1; if (len > 64) print "FNLEN|$$f|" fn "|" len } }' "$$f" >> .ooda-cache/shape.now; \
 		n=$$(grep -cE "^[[:space:]]*((pub|export)[[:space:]]+)?fn " "$$f" || true); \
 		if [ "$$n" -gt 8 ]; then echo "SHAPE|$$f|-|$$n" >> .ooda-cache/shape.now; fi; \
@@ -146,7 +146,7 @@ link-law:
 	echo "PASS: link law holds (no symbolic link, no hard link, standalone binaries)"
 
 check:
-	@for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./bin/*" -not -path "./dist/*" -not -path "./.ooda-cache/*"); do \
+	@for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./bin/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" -not -path "./docs/*"); do \
 		$(ENV) $(RESOLVED_COMP) check "$$f" > /dev/null || exit 1; \
 	done; \
 	echo "PASS: ooda-compiler check holds on all .oo files"
@@ -156,12 +156,14 @@ site-gate:
 	test -f docs/index.html; \
 	test -f docs/CNAME; \
 	test -f docs/install.sh; \
+	test -f docs/install.oo; \
 	test -f docs/.nojekyll; \
 	test -f docs/js/site_ui.wasm; \
 	test "$$(head -c 4 docs/js/site_ui.wasm | od -An -tx1 | tr -d ' \n')" = "0061736d"; \
 	test -d docs/assets && test -d docs/styles && test -d docs/js; \
 	grep -qx 'openooda.org' docs/CNAME; \
 	bash -n docs/install.sh; \
+	bash -n docs/install.oo; \
 	grep -oE '(src|href)="[^"]+"' docs/index.html \
 		| sed -E 's/^(src|href)="([^"]+)".*/\2/' \
 		| grep '^/' \

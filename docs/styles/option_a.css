@@ -230,12 +230,20 @@ code, pre, .cli-box, .copy-btn {
   border-color: rgba(158, 206, 106, 0.45);
 }
 
+.cli-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 .cli-box {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 10px;
+  min-width: min(560px, 100%);
   background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
