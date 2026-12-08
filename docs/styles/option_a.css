@@ -7,6 +7,14 @@
 }
 
 @font-face {
+  font-family: "Boyd Sans";
+  src: url("/assets/fonts/BoydSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Boyd Mono";
   src: url("/assets/fonts/BoydMono-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -75,9 +83,10 @@ html[data-mode="light"] .wordmark {
 body {
   margin: 0;
   font-family: "Boyd Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-size: 16px;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.58;
 }
 
 h1, h2, h3, h4 {
