@@ -58,7 +58,7 @@ export fn ooda_ui_headline_text(idx: Int) -> Int {
     if k == 3 { return ooda_wasm_scratch_write_str("Systems + Crypto + AI Unified"); }
     if k == 4 { return ooda_wasm_scratch_write_str("Conservation of Authority"); }
     if k == 5 { return ooda_wasm_scratch_write_str("Born With No Privileges"); }
-    if k == 6 { return ooda_wasm_scratch_write_str("5 Orgs, 68 Packages, 77 Repos"); }
+    if k == 6 { return ooda_wasm_scratch_write_str("5 Orgs, 69 Packages, 78 Repos"); }
     return ooda_wasm_scratch_write_str("Verifiable Proof Over Trust");
 }
 
