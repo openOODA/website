@@ -42,7 +42,7 @@
     s.setProperty("--text-muted", t.muted);
     s.setProperty("--border-accent-color", t.cyan);
     if (save !== false) {
-      try { localStorage.setItem(STORAGE_KEY, t.id); } catch (e) {}
+      try { sessionStorage.setItem(STORAGE_KEY, t.id); } catch (e) {}
     }
     const lbl = document.getElementById("ot-cur-label");
     if (lbl) lbl.textContent = t.slug + " (" + t.mode + ")";
@@ -52,10 +52,26 @@
     }
   }
 
-  function shuffleTheme() {
-    const pool = THEMES.filter(function (t) { return t.id !== currentId; });
+  function browserMode() {
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        return "light";
+      }
+    } catch (e) {}
+    return "dark";
+  }
+
+  function randomThemeId(mode, excludeId) {
+    const pool = THEMES.filter(function (t) {
+      return (!mode || t.mode === mode) && t.id !== excludeId;
+    });
     const pick = pool[Math.floor(Math.random() * pool.length)] || THEMES[0];
-    applyTheme(pick.id, true);
+    return pick.id;
+  }
+
+  function shuffleTheme(respectFilter) {
+    const mode = respectFilter && filterMode !== "all" ? filterMode : (respectFilter ? null : browserMode());
+    applyTheme(randomThemeId(mode, currentId), true);
   }
 
   function renderGrid() {
@@ -122,7 +138,7 @@
       if (e.target === wrap) closeStudio();
     });
     document.getElementById("ot-close").onclick = closeStudio;
-    document.getElementById("ot-modal-shuffle").onclick = shuffleTheme;
+    document.getElementById("ot-modal-shuffle").onclick = function () { shuffleTheme(true); };
     document.getElementById("ot-search").addEventListener("input", function (e) {
       searchQuery = e.target.value || "";
       renderGrid();
@@ -164,14 +180,17 @@
       '<button type="button" class="theme-shuffle" id="ot-shuffle" title="Randomize theme & pixel-art wallpaper">&#x21bb;</button>';
     foot.appendChild(ctl);
     document.getElementById("ot-trigger").onclick = openStudio;
-    document.getElementById("ot-shuffle").onclick = shuffleTheme;
+    document.getElementById("ot-shuffle").onclick = function () { shuffleTheme(false); };
   }
 
   const params = new URLSearchParams(window.location.search);
   const qTheme = params.get("theme");
   let saved = null;
-  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-  applyTheme(qTheme && byId[qTheme] ? qTheme : (saved && byId[saved] ? saved : DEFAULT_ID), Boolean(qTheme));
+  try { saved = sessionStorage.getItem(STORAGE_KEY); } catch (e) {}
+  const initialId = (qTheme && byId[qTheme])
+    ? qTheme
+    : ((saved && byId[saved]) ? saved : randomThemeId(browserMode(), null));
+  applyTheme(initialId, true);
 
   function initDom() {
     mountNavControls();
