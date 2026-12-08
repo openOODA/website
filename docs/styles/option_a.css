@@ -41,6 +41,11 @@
   --green: #9ece6a;
   --accent: #7aa2f7;
   --purple: #bb9af7;
+  --code-bg: #07090e;
+  --tagline: #dbeafe;
+  --hero-wp: url("/assets/wallpapers/tokyo-night-dark.webp");
+  --hero-tint-top: rgba(11, 14, 20, 0.42);
+  --hero-tint-bot: rgba(11, 14, 20, 0.92);
   --bg-deep: #07090e;
   --bg-bar: #131824;
   --bg-card: #131824;
@@ -52,6 +57,17 @@
   --text-muted: #64748b;
   --border-accent-color: rgba(125, 207, 255, 0.45);
   --font-mono: "Boyd Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html[data-mode="light"] {
+  --hero-tint-top: rgba(240, 245, 255, 0.58);
+  --hero-tint-bot: rgba(240, 245, 255, 0.94);
+  --tagline: var(--text);
+}
+
+html[data-mode="light"] .brand img,
+html[data-mode="light"] .wordmark {
+  filter: drop-shadow(0 1px 0 rgba(15, 23, 42, 0.85)) drop-shadow(0 2px 6px rgba(15, 23, 42, 0.35));
 }
 
 * { box-sizing: border-box; }
@@ -109,8 +125,8 @@ code, pre, .cli-box, .copy-btn {
 .hero {
   position: relative;
   background:
-    linear-gradient(180deg, rgba(11, 14, 20, 0.45) 0%, rgba(11, 14, 20, 0.94) 100%),
-    url("/assets/option_a/bg_16bit_hero.png") center/cover no-repeat;
+    linear-gradient(180deg, var(--hero-tint-top) 0%, var(--hero-tint-bot) 100%),
+    var(--hero-wp) center/cover no-repeat;
   image-rendering: pixelated;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -133,7 +149,7 @@ code, pre, .cli-box, .copy-btn {
 
 .tagline {
   font-size: 1.18rem;
-  color: #dbeafe;
+  color: var(--tagline);
   margin: 0 auto 24px;
   max-width: 700px;
   font-weight: 500;
@@ -153,11 +169,11 @@ code, pre, .cli-box, .copy-btn {
 }
 
 .dl-card {
-  background: rgba(19, 24, 36, 0.92);
+  background: var(--card);
+  opacity: 0.95;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px 18px;
-  backdrop-filter: blur(6px);
 }
 
 .dl-card h3 {
@@ -184,6 +200,7 @@ code, pre, .cli-box, .copy-btn {
 .btn-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
@@ -193,6 +210,8 @@ code, pre, .cli-box, .copy-btn {
   border-radius: 8px;
   font-weight: 700;
   font-size: 0.84rem;
+  line-height: 1.25;
+  white-space: nowrap;
   text-decoration: none;
   border: 1px solid var(--border);
   background: var(--card2);
@@ -217,7 +236,7 @@ code, pre, .cli-box, .copy-btn {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: rgba(7, 9, 14, 0.92);
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 14px;
@@ -351,8 +370,9 @@ code, pre, .cli-box, .copy-btn {
 /* Subpages (Option A + Boyd Unified Shell) */
 .sub-hero {
   background:
-    linear-gradient(180deg, rgba(11, 14, 20, 0.72) 0%, rgba(11, 14, 20, 0.96) 100%),
-    url("/assets/option_a/bg_16bit_hero.png") center/cover no-repeat;
+    linear-gradient(180deg, var(--hero-tint-top) 0%, var(--hero-tint-bot) 100%),
+    var(--hero-wp) center/cover no-repeat;
+  image-rendering: pixelated;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding: 36px 20px 30px;
@@ -382,7 +402,7 @@ code, pre, .cli-box, .copy-btn {
 .sub-hero .lead {
   margin: 0;
   max-width: 760px;
-  color: #cbd5e1;
+  color: var(--tagline);
   font-size: 1rem;
 }
 
@@ -482,7 +502,7 @@ code, pre, .cli-box, .copy-btn {
 }
 
 .codeblock {
-  background: #07090e;
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px 18px;
@@ -492,7 +512,7 @@ code, pre, .cli-box, .copy-btn {
 
 .codeblock pre {
   margin: 0;
-  color: #dbeafe;
+  color: var(--text);
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -509,7 +529,7 @@ code, pre, .cli-box, .copy-btn {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: #07090e;
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 14px;
@@ -679,4 +699,233 @@ code, pre, .cli-box, .copy-btn {
 
 .steps a {
   color: var(--cyan);
+}
+
+/* ooda-theme Studio Trigger & Drawer (41 Presets x Dark/Light, 82 Wallpapers) */
+.theme-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-trigger,
+.theme-shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.theme-trigger:hover,
+.theme-shuffle:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.theme-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--cyan);
+  border: 1px solid var(--border);
+}
+
+.ot-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.76);
+  z-index: 9990;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
+  overflow-y: auto;
+}
+
+.ot-backdrop[hidden] {
+  display: none;
+}
+
+.ot-modal {
+  width: 100%;
+  max-width: 1120px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.ot-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.ot-head h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--cyan);
+}
+
+.ot-head-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-left: 10px;
+  font-family: "Boyd Mono", ui-monospace, monospace;
+}
+
+.ot-close {
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ot-close:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.ot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+}
+
+.ot-chip {
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.ot-chip.on {
+  background: var(--cyan);
+  color: var(--bg);
+  border-color: var(--cyan);
+}
+
+.ot-search {
+  flex: 1 1 200px;
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.ot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 16px 18px 22px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.ot-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  color: var(--text);
+  transition: border-color 0.14s;
+}
+
+.ot-card:hover,
+.ot-card.active {
+  border-color: var(--cyan);
+}
+
+.ot-thumb {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+  background: var(--card2);
+}
+
+.ot-meta {
+  padding: 8px 10px;
+}
+
+.ot-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.ot-slug {
+  font-family: "Boyd Display", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ot-mode {
+  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-size: 0.66rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--card2);
+  color: var(--cyan);
+  border: 1px solid var(--border);
+}
+
+.ot-scene {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ot-swatches {
+  display: flex;
+  gap: 5px;
+}
+
+.ot-sw {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
 }
