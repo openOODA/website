@@ -103,7 +103,7 @@
     wrap.innerHTML =
       '<div class="ot-modal" role="dialog" aria-modal="true" aria-label="ooda-theme Studio">' +
         '<div class="ot-head">' +
-          '<div><h2 style="display:inline;">ooda-theme Studio</h2><span class="ot-head-sub">41 OKLCH presets &middot; 82 16-bit wallpapers</span></div>' +
+          '<div><h2 style="display:inline;">ooda-theme Studio</h2><span class="ot-head-sub">41 OKLCH presets &middot; 82 pixel-art wallpapers</span></div>' +
           '<button type="button" class="ot-close" id="ot-close">ESC / Close</button>' +
         '</div>' +
         '<div class="ot-controls">' +
@@ -161,7 +161,7 @@
       '<button type="button" class="theme-trigger" id="ot-trigger" title="Browse 41 ooda-theme presets & 82 wallpapers">' +
         '<span class="theme-dot"></span><span id="ot-cur-label">' + t.slug + ' (' + t.mode + ')</span>' +
       '</button>' +
-      '<button type="button" class="theme-shuffle" id="ot-shuffle" title="Randomize theme & 16-bit wallpaper">&#x21bb;</button>';
+      '<button type="button" class="theme-shuffle" id="ot-shuffle" title="Randomize theme & pixel-art wallpaper">&#x21bb;</button>';
     foot.appendChild(ctl);
     document.getElementById("ot-trigger").onclick = openStudio;
     document.getElementById("ot-shuffle").onclick = shuffleTheme;
