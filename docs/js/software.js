@@ -11,10 +11,10 @@
     { id: "packs", label: "Starter Packs", div: true }
   ];
   const PACKS = [
-    { name: "Core Toolchain", desc: "Self-hosting compiler, zero-GC runtime, standard library, package manager & verifier.", cmd: "ooda-install --minimal", items: ["ooda", "ooda-compiler", "ooda-runtime", "ooda-language", "ooda-package", "ooda-verify"] },
-    { name: "Desktop Suite", desc: "Essential native GUI apps for daily work: terminal, browser, files, notes, frame & media.", cmd: "ooda-install --pkg ooda-terminal ooda-browser ooda-files ooda-frame", items: ["ooda-terminal", "ooda-browser", "ooda-files", "ooda-frame", "ooda-notepad", "ooda-media"] },
-    { name: "Stealth Mesh & Security", desc: "Zero-trust networking, encrypted vault, firewall, authority & fleet load balancer.", cmd: "ooda-install --pkg ooda-connect ooda-vault ooda-firewall ooda-inference", items: ["ooda-connect", "ooda-vault", "ooda-firewall", "ooda-authority", "ooda-inference"] },
-    { name: "Arcade & Engine Pack", desc: "Pure-.oo 2D/3D engines and playable sandbox & platformer titles.", cmd: "ooda-install --pkg ooda-voxel ooda-2d ooda-3d", items: ["ooda-voxel", "ooda-2d", "ooda-3d"] }
+    { name: "Core Toolchain", desc: "Self-hosting compiler, zero-GC runtime, standard library, package manager & verifier.", cmd: "ooda-package install ooda ooda-compiler ooda-runtime ooda-language ooda-verify", items: ["ooda", "ooda-compiler", "ooda-runtime", "ooda-language", "ooda-package", "ooda-verify"] },
+    { name: "Desktop Suite", desc: "Essential native GUI apps for daily work: terminal, files, notes, frame & settings.", cmd: "ooda-package install ooda-terminal ooda-files ooda-frame ooda-notepad ooda-settings", items: ["ooda-terminal", "ooda-files", "ooda-frame", "ooda-notepad", "ooda-settings"] },
+    { name: "Stealth Mesh & Security", desc: "Zero-trust networking, encrypted vault, firewall, authority & AI inference.", cmd: "ooda-package install ooda-connect ooda-vault ooda-firewall ooda-inference", items: ["ooda-connect", "ooda-vault", "ooda-firewall", "ooda-authority", "ooda-inference"] },
+    { name: "Arcade & Engine Pack", desc: "Pure-.oo 2D/3D engines and playable sandbox & platformer titles.", cmd: "ooda-package install ooda-voxel ooda-2d ooda-3d", items: ["ooda-voxel", "ooda-2d", "ooda-3d"] }
   ];
 
   const byName = Object.create(null);
@@ -120,7 +120,7 @@
   function renderPdp(main, p) {
     const tint = laneTint(p.lane);
     const risk = blastRisk(p.caps);
-    const cmd = "ooda-install --pkg " + p.name;
+    const cmd = "ooda-package install " + p.name;
     const dlLinux = p.linux ? '<a class="sw-dl-btn" href="' + HUB + '/' + esc(p.name) + '-linux-x86_64">Download Linux x86_64</a>' : "";
     const dlWin = p.win64 ? '<a class="sw-dl-btn" href="' + HUB + '/' + esc(p.name) + '-windows-x86_64.exe">Download Windows x64 (.exe)</a>' : "";
     const capsHtml = (p.caps.length ? p.caps : ["Zero-Cap"]).map(function (c) {
@@ -198,7 +198,7 @@
   function renderBrowse(main) {
     const list = filteredPkgs();
     const showHero = activeCat === "discover" && query.trim() === "" && list.length > 0;
-    const feat = byName["ooda-frame"] || byName["ooda-browser"] || list[0];
+    const feat = byName["ooda-frame"] || byName["ooda-terminal"] || list[0];
     let html = "";
     if (showHero && feat) {
       const ft = laneTint(feat.lane);
