@@ -1123,7 +1123,7 @@ section.sec {
   align-items: stretch;
   gap: 14px;
   width: max-content;
-  animation: ooda-ticker 85s linear infinite;
+  animation: ooda-ticker 170s linear infinite;
   will-change: transform;
 }
 
