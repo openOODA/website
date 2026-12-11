@@ -93,7 +93,7 @@ h1, h2, h3, h4 {
   font-family: "Boyd Display", "Boyd Sans", ui-sans-serif, sans-serif;
 }
 
-code, pre, .cli-box, .copy-btn {
+code, pre, .dl-cli, .copy-btn {
   font-family: "Boyd Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -167,9 +167,10 @@ code, pre, .cli-box, .copy-btn {
 .dl-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: stretch;
   gap: 16px;
-  max-width: 800px;
-  margin: 0 auto 18px;
+  max-width: 840px;
+  margin: 0 auto 14px;
   text-align: left;
 }
 
@@ -178,11 +179,14 @@ code, pre, .cli-box, .copy-btn {
 }
 
 .dl-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   background: var(--card);
   opacity: 0.95;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 16px 18px;
+  padding: 18px 20px;
 }
 
 .dl-card h3 {
@@ -229,7 +233,7 @@ code, pre, .cli-box, .copy-btn {
 
 .btn.pri {
   background: var(--cyan);
-  color: #07090e;
+  color: var(--bg);
   border-color: var(--cyan);
 }
 
@@ -239,26 +243,86 @@ code, pre, .cli-box, .copy-btn {
   border-color: rgba(158, 206, 106, 0.45);
 }
 
-.cli-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+.dl-action {
+  margin-top: auto;
+  width: 100%;
 }
 
-.cli-box {
-  display: inline-flex;
-  flex-wrap: wrap;
+.dl-cli {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  min-width: min(560px, 100%);
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 6px 0 12px;
   background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 0.84rem;
+  overflow: hidden;
+}
+
+.dl-cli code {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.76rem;
   color: var(--green);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dl-cli .copy-btn {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 10px;
+}
+
+.btn-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.hero-meta {
+  margin: 14px auto 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.hero-meta a {
+  color: var(--cyan);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero-meta a:hover {
+  text-decoration: underline;
+}
+
+.btn-row.uniform {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.btn-row.uniform .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .btn-row.uniform { grid-template-columns: 1fr; }
 }
 
 .copy-btn {
@@ -367,21 +431,6 @@ code, pre, .cli-box, .copy-btn {
   gap: 14px;
   font-size: 0.82rem;
   color: var(--muted);
-}
-
-.foot-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.foot-links a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.foot-links a:hover {
-  color: var(--cyan);
 }
 
 /* Subpages (Option A + Boyd Unified Shell) */
@@ -585,17 +634,6 @@ section.sec {
 
 .copy-action-btn:hover {
   border-color: var(--cyan);
-}
-
-.os-split {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 16px;
-  margin-bottom: 26px;
-}
-
-@media (max-width: 860px) {
-  .os-split { grid-template-columns: 1fr; }
 }
 
 .shot-card {

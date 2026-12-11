@@ -44,8 +44,7 @@ $(BIN): $(SRC)
 	@mkdir -p bin dist .ooda-cache
 	$(ENV) $(RESOLVED_COMP) build cli/main.oo -o $(BIN)
 	@chmod +x $(BIN)
-	@cp -f $(BIN) dist/website
-	@chmod +x dist/website
+	@install -m 0755 $(BIN) dist/website
 	@echo "built $(BIN) and dist/website"
 
 line-cap:
