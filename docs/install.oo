@@ -62,7 +62,7 @@ dry_only=0
 for a in "$@"; do
   args+=("$a")
   case "$a" in
-    --dry-run|--version|-V|--help|-h|--selftest-sha) dry_only=1 ;;
+    --dry-run|--version|-V|--help|-h|--selftest-sha|--selftest-sig) dry_only=1 ;;
   esac
 done
 

@@ -33,17 +33,13 @@ jobs:
           test -d docs && cd docs
           test -f index.html
           test -f CNAME
-          test -f install.sh
+          test -f install.oo
           test -f .nojekyll
           test -d assets
           test -d styles
           test -d js
           grep -qx 'openooda.org' CNAME
-          # install.sh is a bash script (shebang: /usr/bin/env bash) that
-          # uses bash-only syntax (declare -A, arrays, [[ ]]). `sh -n`
-          # parses it with dash on ubuntu runners and fails on syntax
-          # bash accepts; gate it with the interpreter it declares.
-          bash -n install.sh
+          bash -n install.oo
           # Every local src/href in index.html must resolve under docs/ (the webroot).
           grep -oE '(src|href)="[^"]+"' index.html \
             | sed -E 's/^(src|href)="([^"]+)".*/\2/' \

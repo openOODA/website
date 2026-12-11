@@ -39,7 +39,7 @@ core/
   site_check.oo   refs/anchors/integrity/zero-telemetry fold over docs/
   wasm/           pure-.oo Wasm32 interactive UI engine compiled to docs/js/site_ui.wasm
 docs/       sealed GitHub Pages webroot (index.html, styles/, js/, assets/, CNAME,
-            install.sh, .nojekyll — no remote subresources; copy/panels/rotate driven
+            install.oo, .nojekyll — no remote subresources; copy/panels/rotate driven
             by pure-.oo site_ui.wasm)
 tests/
   test_functional.oo   9 positive assertions over the shipped tree + site_ui.wasm

@@ -70,6 +70,7 @@ pub fn site_beacon_hits(src: String) -> Int {
     if str_contains(src, "mixpanel" + ".com") { n = n + 1; }
     if str_contains(src, "sentry" + ".io") { n = n + 1; }
     if str_contains(src, "telemetry_" + "upload") { n = n + 1; }
+    if str_contains(src, "install" + ".sh") { n = n + 1; }
     return n;
 }
 
@@ -156,7 +157,8 @@ pub fn site_repo_ok(fs: &FsReadCap) -> Bool {
     if cr.is_err() { return false; }
     let cname: String = match cr { Ok(s) => s, Err(_) => "" };
     if str_trim(cname) != "openooda.org" { return false; }
-    if !ooda_path_exists(fs, "docs/install.sh") { return false; }
+    if ooda_path_exists(fs, "docs/install.sh") { return false; }
+    if !ooda_path_exists(fs, "docs/install.oo") { return false; }
     let wr: Result[String, String] = ooda_read_file(fs, "docs/js/site_ui.wasm");
     if wr.is_err() { return false; }
     let wb: String = match wr { Ok(s) => s, Err(_) => "" };

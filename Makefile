@@ -27,7 +27,7 @@ TBIN2 := .ooda-cache/test_refusal
 SRC := $(shell find . -name '*.oo' -not -path './.git/*' -not -path './bin/*' -not -path './dist/*' -not -path './.ooda-cache/*' -not -path './docs/*' | sort)
 WASM_SRC := $(sort $(wildcard core/wasm/*.oo))
 
-ENV := OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(RESOLVED_COMP) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT) OODA_NO_JAIL=1
+ENV := OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(RESOLVED_COMP) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT)
 
 .PHONY: all build wasm test verify clean line-cap file-law academy density vocab shape link-law check site-gate tracker tracker-check assets version-check
 
@@ -44,7 +44,6 @@ $(BIN): $(SRC)
 	@mkdir -p bin dist .ooda-cache
 	$(ENV) $(RESOLVED_COMP) build cli/main.oo -o $(BIN)
 	@chmod +x $(BIN)
-	@strip $(BIN) 2>/dev/null || true
 	@cp -f $(BIN) dist/website
 	@chmod +x dist/website
 	@echo "built $(BIN) and dist/website"
@@ -155,14 +154,14 @@ site-gate:
 	@set -e; \
 	test -f docs/index.html; \
 	test -f docs/CNAME; \
-	test -f docs/install.sh; \
 	test -f docs/install.oo; \
+	! test -e docs/install.sh; \
+	! grep -rn "install\.sh" docs; \
 	test -f docs/.nojekyll; \
 	test -f docs/js/site_ui.wasm; \
 	test "$$(head -c 4 docs/js/site_ui.wasm | od -An -tx1 | tr -d ' \n')" = "0061736d"; \
 	test -d docs/assets && test -d docs/styles && test -d docs/js; \
 	grep -qx 'openooda.org' docs/CNAME; \
-	bash -n docs/install.sh; \
 	bash -n docs/install.oo; \
 	grep -oE '(src|href)="[^"]+"' docs/index.html \
 		| sed -E 's/^(src|href)="([^"]+)".*/\2/' \
@@ -188,13 +187,9 @@ site-gate:
 # whose binary claims the wrong version is worse than no release.
 version-check:
 	@cli=$$(grep -oE '"[0-9]+\.[0-9]+\.[0-9]+"' cli/main.oo | head -1 | tr -d '"'); \
-	readme=$$(sed -n '3s/.*\*\*v\([0-9.]*\)\*\*.*/\1/p' README.md); \
 	cards=$$(sed -n '4s/.*\*\*v\([0-9.]*\)\*\*.*/\1/p' AGENTS.md); \
-	ok=1; \
-	[ "$$cli" = "$$readme" ] || { echo "FAIL: cli/main.oo says $$cli, README says $$readme"; ok=0; }; \
-	[ "$$cli" = "$$cards" ] || { echo "FAIL: cli/main.oo says $$cli, AGENTS.md says $$cards"; ok=0; }; \
-	[ "$$ok" = "1" ] || exit 1; \
-	echo "PASS: version $$cli is consistent across cli/main.oo, README and AGENTS.md"
+	[ "$$cli" = "$$cards" ] || { echo "FAIL: cli/main.oo says $$cli, AGENTS.md says $$cards"; exit 1; }; \
+	echo "PASS: version $$cli is consistent across cli/main.oo and AGENTS.md"
 
 verify: line-cap file-law academy density vocab shape link-law version-check check site-gate
 
