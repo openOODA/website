@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software // openOODA</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles/option_a.css?v=cbafa0316930">
+<link rel="stylesheet" href="/styles/option_a.css?v=1ef77c5a7ecc">
 </head>
 <body>
 <header class="nav">
@@ -21,35 +21,36 @@
   </nav>
 </header>
 
-<main class="wrap sw-wrap">
-  <div class="sw-shell">
-    <div class="sw-hdr">
-      <div class="sw-hdr-title">Software</div>
+<section class="sub-hero">
+  <div class="sub-hero-inner">
+    <p class="eyebrow">OPENOODA SOFTWARE</p>
+    <h1>Capability-gated apps &amp; tools</h1>
+    <p class="lead">Standalone apps run directly on Linux or Windows with zero <code>openOODA</code> install (XDG/<code>%APPDATA%</code> state); dev tools &amp; OS components ship via <code>ooda</code> and <a href="/os.html">ooda-os</a>.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="sw-controls" aria-label="Filter software catalog">
+    <div class="sw-toolbar">
       <input type="search" id="sw-search" class="sw-search" placeholder="Search apps, tools, caps (e.g. vault, FsRead, mesh)..." aria-label="Search packages">
       <select id="sw-sort" class="sw-sort" aria-label="Sort packages">
         <option value="name">Sort: Name A–Z</option>
         <option value="risk_asc">Sort: Lowest Risk</option>
         <option value="risk_desc">Sort: Highest Risk</option>
       </select>
+      <span class="ver-tag sw-count" id="sw-status-left">Loading catalog&hellip;</span>
     </div>
+    <nav class="sw-rail" id="sw-rail" aria-label="Software categories"></nav>
+  </section>
 
-    <div class="sw-sub">Standalone apps run directly on Linux or Windows with zero <code>openOODA</code> install (XDG/<code>%APPDATA%</code> state); dev tools &amp; OS components ship via <code>ooda</code> and <a href="/os.html">ooda-os</a>.</div>
-    <div class="sw-body">
-      <aside class="sw-rail" id="sw-rail"></aside>
-      <section class="sw-main" id="sw-main"></section>
-    </div>
+  <section class="sec sw-main" id="sw-main"></section>
 
-    <div class="sw-status">
-      <span id="sw-status-left">Loading catalog&hellip;</span>
-      <span id="sw-status-right">ooda-software web &middot; OOCARD1</span>
-    </div>
-  </div>
-
-  <footer class="site-foot" style="margin-top:24px;">
+  <footer class="site-foot">
     <span>&copy; openOODA contributors &middot; Apache-2.0 with LLVM exception &middot; Zero telemetry</span>
+    <span class="ver-tag" id="sw-status-right">ooda-software &middot; OOCARD1</span>
   </footer>
 </main>
-<script src="/js/software.js?v=cbafa0316930"></script>
-<script src="/js/theme.js?v=cbafa0316930"></script>
+<script src="/js/software.js?v=1ef77c5a7ecc"></script>
+<script src="/js/theme.js?v=1ef77c5a7ecc"></script>
 </body>
 </html>

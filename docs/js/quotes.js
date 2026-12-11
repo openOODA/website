@@ -147,10 +147,9 @@
     countEl.textContent = uniqueAgents + " AI AGENTS · " + QUOTES.length + " QUOTES";
   }
 
-  function makeCard(item, duplicate) {
+  function makeCard(item) {
     const card = document.createElement("figure");
     card.className = "agent-quote acc-" + item.accent;
-    if (duplicate) card.setAttribute("aria-hidden", "true");
 
     const bq = document.createElement("blockquote");
     bq.textContent = "\u201C" + item.quote + "\u201D";
@@ -173,19 +172,73 @@
     return card;
   }
 
-  const frag = document.createDocumentFragment();
-  for (let pass = 0; pass < 2; pass++) {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    const frag = document.createDocumentFragment();
     for (let i = 0; i < QUOTES.length; i++) {
-      frag.appendChild(makeCard(QUOTES[i], pass === 1));
+      frag.appendChild(makeCard(QUOTES[i]));
     }
+    track.appendChild(frag);
+    return;
   }
-  track.appendChild(frag);
+
+  const SPEED = 46;
+  const GAP = 14;
+  let nextIdx = 0;
+  let offset = 0;
+  let lastTs = 0;
+  let pausedBtn = false;
+  let pausedHover = false;
+  let pausedFocus = false;
+
+  function stride() {
+    return (window.innerWidth <= 640 ? 280 : 340) + GAP;
+  }
+
+  function fill() {
+    const need = Math.max(4, Math.ceil(ticker.clientWidth / stride()) + 3);
+    if (track.children.length >= need) return;
+    const frag = document.createDocumentFragment();
+    while (track.children.length + frag.children.length < need) {
+      frag.appendChild(makeCard(QUOTES[nextIdx]));
+      nextIdx = (nextIdx + 1) % QUOTES.length;
+    }
+    track.appendChild(frag);
+  }
+
+  fill();
+
+  ticker.addEventListener("mouseenter", function () { pausedHover = true; });
+  ticker.addEventListener("mouseleave", function () { pausedHover = false; });
+  ticker.addEventListener("focusin", function () { pausedFocus = true; });
+  ticker.addEventListener("focusout", function () { pausedFocus = false; });
+  window.addEventListener("resize", fill, { passive: true });
 
   if (toggle) {
     toggle.addEventListener("click", function () {
-      const paused = ticker.classList.toggle("is-paused");
-      toggle.setAttribute("aria-pressed", String(paused));
-      toggle.textContent = paused ? "PLAY" : "PAUSE";
+      pausedBtn = ticker.classList.toggle("is-paused");
+      toggle.setAttribute("aria-pressed", String(pausedBtn));
+      toggle.textContent = pausedBtn ? "PLAY" : "PAUSE";
     });
   }
+
+  function tick(now) {
+    if (!lastTs) lastTs = now;
+    const dt = Math.min(Math.max((now - lastTs) / 1000, 0), 0.05);
+    lastTs = now;
+    if (!pausedBtn && !pausedHover && !pausedFocus) {
+      offset += SPEED * dt;
+      const step = stride();
+      while (offset >= step && track.firstElementChild) {
+        track.removeChild(track.firstElementChild);
+        track.appendChild(makeCard(QUOTES[nextIdx]));
+        nextIdx = (nextIdx + 1) % QUOTES.length;
+        offset -= step;
+      }
+      track.style.transform = "translate3d(" + (-offset).toFixed(2) + "px, 0, 0)";
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  window.requestAnimationFrame(tick);
 })();

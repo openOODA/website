@@ -172,6 +172,7 @@
     if (p.tier === "os") {
       dlStack = '<a class="sw-dl-btn pri" href="/os.html">Included in ooda-os Live ISO</a>';
       if (p.linux) dlStack += '<a class="sw-dl-btn" href="' + linUrl + '">Linux Static Binary</a>';
+      if (p.win64) dlStack += '<a class="sw-dl-btn" href="' + winUrl + '">Download Windows .exe</a>';
     } else if (p.scr) {
       if (IS_WIN) {
         dlStack += '<a class="sw-dl-btn pri" href="' + scrUrl + '">Download Windows .scr (Right-click &rarr; Install)</a>';
