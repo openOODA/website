@@ -13,8 +13,10 @@
 OODA_COMPILER ?= $(HOME)/.openooda/bin/ooda-compiler
 RESOLVED_COMP := $(if $(wildcard $(OODA_COMPILER)),$(OODA_COMPILER),$(HOME)/.openooda/bin/ooda-compiler)
 export OODA_COMPILER
-OODA_READDIR ?= $(HOME)/.openooda:$(CURDIR):/tmp:/usr:/lib:/lib64
-OODA_WRITEDIR ?= $(CURDIR):/tmp
+TMPDIR ?= $(CURDIR)/.ooda-cache/tmp
+export TMPDIR
+OODA_READDIR ?= $(HOME)/.openooda:$(CURDIR):/usr:/lib:/lib64
+OODA_WRITEDIR ?= $(CURDIR)
 OO_LIST_AMBIENT_QUOTA ?= 8589934592
 OODA_RUNTIME_ROOT ?= $(HOME)/.openooda/bin
 export OODA_RUNTIME_ROOT
@@ -41,7 +43,7 @@ $(WASM): $(WASM_SRC)
 	$(ENV) $(RESOLVED_COMP) build core/wasm/site_ui.oo --target wasm32-unknown-unknown --shared -o $(WASM)
 
 $(BIN): $(SRC)
-	@mkdir -p bin dist .ooda-cache
+	@mkdir -p bin dist .ooda-cache $(TMPDIR)
 	$(ENV) $(RESOLVED_COMP) build cli/main.oo -o $(BIN)
 	@chmod +x $(BIN)
 	@install -m 0755 $(BIN) dist/website
@@ -115,7 +117,7 @@ shape:
 	@mkdir -p .ooda-cache; : > .ooda-cache/shape.now; \
 	for f in $$(find . -name "*.oo" -not -path "./.git/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" -not -path "./bin/*" -not -path "./docs/*"); do \
 		awk '/^[[:space:]]*((pub|export)[[:space:]]+)?fn[[:space:]]/ { if (started) { len = NR - start; if (len > 64) print "FNLEN|$$f|" fn "|" len } started = 1; start = NR; if ($$1 == "pub" || $$1 == "export") fn = $$3; else fn = $$2; gsub(/\(.*/, "", fn) } END { if (started) { len = NR - start + 1; if (len > 64) print "FNLEN|$$f|" fn "|" len } }' "$$f" >> .ooda-cache/shape.now; \
-		n=$$(grep -cE "^[[:space:]]*((pub|export)[[:space:]]+)?fn " "$$f" || true); \
+		n=$$(awk '/^[[:space:]]*((pub|export)[[:space:]]+)?fn /{c++} END{print c+0}' "$$f"); \
 		if [ "$$n" -gt 8 ]; then echo "SHAPE|$$f|-|$$n" >> .ooda-cache/shape.now; fi; \
 	done; \
 	violations=0; \

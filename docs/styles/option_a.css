@@ -1,5 +1,5 @@
 @font-face {
-  font-family: "Boyd Sans";
+  font-family: "OODA Sans";
   src: url("/assets/fonts/BoydSans-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -7,7 +7,7 @@
 }
 
 @font-face {
-  font-family: "Boyd Sans";
+  font-family: "OODA Sans";
   src: url("/assets/fonts/BoydSans-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
@@ -15,7 +15,7 @@
 }
 
 @font-face {
-  font-family: "Boyd Mono";
+  font-family: "OODA Mono";
   src: url("/assets/fonts/BoydMono-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -23,7 +23,7 @@
 }
 
 @font-face {
-  font-family: "Boyd Display";
+  font-family: "OODA Sans";
   src: url("/assets/fonts/BoydDisplay-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
@@ -64,7 +64,7 @@
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
   --border-accent-color: rgba(125, 207, 255, 0.45);
-  --font-mono: "Boyd Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "OODA Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 html[data-mode="light"] {
@@ -82,7 +82,7 @@ html[data-mode="light"] .wordmark {
 
 body {
   margin: 0;
-  font-family: "Boyd Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-family: "OODA Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
   font-size: 16px;
   background: var(--bg);
   color: var(--text);
@@ -90,11 +90,11 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: "Boyd Display", "Boyd Sans", ui-sans-serif, sans-serif;
+  font-family: "OODA Sans", "OODA Sans", ui-sans-serif, sans-serif;
 }
 
 code, pre, .dl-cli, .copy-btn {
-  font-family: "Boyd Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "OODA Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .nav {
@@ -205,7 +205,7 @@ code, pre, .dl-cli, .copy-btn {
 }
 
 .ver-tag {
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   font-size: 0.76rem;
   color: var(--green);
 }
@@ -450,7 +450,7 @@ code, pre, .dl-cli, .copy-btn {
 }
 
 .eyebrow {
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -487,7 +487,7 @@ section.sec {
 }
 
 .sh small {
-  font-family: "Boyd Sans", sans-serif;
+  font-family: "OODA Sans", sans-serif;
   font-size: 0.82rem;
   font-weight: 400;
   color: var(--muted);
@@ -538,7 +538,7 @@ section.sec {
 
 .tag {
   display: inline-block;
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   font-size: 0.7rem;
   font-weight: 700;
   padding: 2px 8px;
@@ -610,7 +610,7 @@ section.sec {
 }
 
 .install-prompt {
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   color: var(--muted);
   font-size: 0.84rem;
 }
@@ -621,7 +621,7 @@ section.sec {
 }
 
 .copy-action-btn {
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   background: var(--card2);
   color: var(--cyan);
   border: 1px solid var(--border);
@@ -679,7 +679,7 @@ section.sec {
 
 .stat b {
   display: block;
-  font-family: "Boyd Display", sans-serif;
+  font-family: "OODA Sans", sans-serif;
   font-size: 1.65rem;
   margin-bottom: 4px;
 }
@@ -736,7 +736,7 @@ section.sec {
 }
 
 .t2 td.n {
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   color: var(--green);
   font-weight: 700;
 }
@@ -768,7 +768,7 @@ section.sec {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   font-size: 0.78rem;
   font-weight: 700;
   background: var(--card2);
@@ -841,11 +841,11 @@ section.sec {
   font-size: 0.8rem;
   color: var(--muted);
   margin-left: 10px;
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
 }
 
 .ot-close {
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   background: var(--card2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -872,7 +872,7 @@ section.sec {
 }
 
 .ot-chip {
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   font-size: 0.76rem;
   font-weight: 700;
   padding: 5px 11px;
@@ -891,7 +891,7 @@ section.sec {
 
 .ot-search {
   flex: 1 1 200px;
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   font-size: 0.82rem;
   padding: 6px 10px;
   border-radius: 7px;
@@ -948,14 +948,14 @@ section.sec {
 }
 
 .ot-slug {
-  font-family: "Boyd Display", sans-serif;
+  font-family: "OODA Sans", sans-serif;
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--text);
 }
 
 .ot-mode {
-  font-family: "Boyd Mono", ui-monospace, monospace;
+  font-family: "OODA Mono", ui-monospace, monospace;
   font-size: 0.66rem;
   padding: 1px 6px;
   border-radius: 4px;
@@ -996,7 +996,7 @@ section.sec {
 .sw-count { margin-left: auto; white-space: nowrap; }
 
 .sw-rail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.sw-rail-item { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: "Boyd Sans", sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.sw-rail-item { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: "OODA Sans", sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .sw-rail-item:hover { border-color: var(--cyan); color: var(--text); }
 .sw-rail-item.on { background: var(--card2); border-color: var(--cyan); color: var(--cyan); }
 .sw-rail-cnt, .sw-feat-pill, .sw-cta, .sw-tile-sub, .sw-get-pill, .sw-back, .sw-pdp-sub, .sw-vpill, .sw-dl-btn, .sw-cli-bar, .sw-risk-pill, .sw-cap, .sw-spec-row, .sw-quick-btn { font-family: var(--font-mono); }
@@ -1007,7 +1007,7 @@ section.sec {
 .sw-main { padding: 0; background: transparent; min-width: 0; }
 .sw-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); margin-bottom: 14px; }
 .sw-hero-l { display: flex; align-items: center; gap: 16px; flex: 1 1 360px; min-width: 0; }
-.sw-hero-tile { width: 68px; height: 68px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: "Boyd Display", sans-serif; font-size: 1.4rem; font-weight: 700; flex-shrink: 0; border: 1px solid var(--border); }
+.sw-hero-tile { width: 68px; height: 68px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: "OODA Sans", sans-serif; font-size: 1.4rem; font-weight: 700; flex-shrink: 0; border: 1px solid var(--border); }
 .sw-feat-pill { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--cyan); color: var(--cyan); margin-bottom: 6px; }
 .sw-hero h2 { margin: 0 0 4px; font-size: 1.22rem; color: var(--text); }
 .sw-hero p { margin: 0; font-size: 0.86rem; color: var(--muted); max-width: 560px; }
@@ -1019,14 +1019,14 @@ section.sec {
 .sw-quick-btn { font-size: 0.74rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: var(--card2); color: var(--cyan); border: 1px solid var(--border); text-decoration: none; }
 .sw-quick-btn:hover { border-color: var(--cyan); }
 
-.sw-sec-title { font-family: "Boyd Display", sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
+.sw-sec-title { font-family: "OODA Sans", sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; }
 .sw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .sw-tile-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 9px; color: var(--text); transition: border-color 0.14s, background 0.14s; min-width: 0; }
 .sw-tile-card:hover { border-color: var(--cyan); background: var(--card2); }
 .sw-tile-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.sw-ico { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "Boyd Display", sans-serif; font-size: 0.88rem; font-weight: 700; flex-shrink: 0; border: 1px solid var(--border); }
+.sw-ico { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "OODA Sans", sans-serif; font-size: 0.88rem; font-weight: 700; flex-shrink: 0; border: 1px solid var(--border); }
 .sw-tile-meta { min-width: 0; flex: 1; }
-.sw-tile-name { font-family: "Boyd Display", sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+.sw-tile-name { font-family: "OODA Sans", sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text); white-space: nowrap; }
 .sw-tile-sub { font-size: 0.67rem; color: var(--muted); white-space: nowrap; }
 .sw-get-pill { font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--card2); color: var(--cyan); border: 1px solid var(--border); flex-shrink: 0; white-space: nowrap; }
 .sw-get-pill.os { color: var(--muted); }
@@ -1037,7 +1037,7 @@ section.sec {
 .sw-pdp-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
 .sw-pdp-left { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .sw-pdp-head { display: flex; align-items: center; gap: 12px; }
-.sw-pdp-ico { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: "Boyd Display", sans-serif; font-size: 1.2rem; font-weight: 700; border: 1px solid var(--border); flex-shrink: 0; }
+.sw-pdp-ico { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: "OODA Sans", sans-serif; font-size: 1.2rem; font-weight: 700; border: 1px solid var(--border); flex-shrink: 0; }
 .sw-pdp-left h2 { margin: 0 0 2px; font-size: 1.15rem; color: var(--text); }
 .sw-pdp-sub { font-size: 0.74rem; color: var(--muted); }
 .sw-vpill { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: var(--card2); color: var(--green); border: 1px solid var(--border); }

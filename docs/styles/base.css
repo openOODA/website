@@ -1,6 +1,6 @@
 /* base.css — Theme Tokens, Header Frame, Canvas Backdrop & Dock Chrome */
 @font-face {
-  font-family: "Boyd Sans";
+  font-family: "OODA Sans";
   src: url("/assets/fonts/BoydSans-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -8,7 +8,7 @@
 }
 
 @font-face {
-  font-family: "Boyd Mono";
+  font-family: "OODA Mono";
   src: url("/assets/fonts/BoydMono-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -16,7 +16,7 @@
 }
 
 @font-face {
-  font-family: "Boyd Display";
+  font-family: "OODA Sans";
   src: url("/assets/fonts/BoydDisplay-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
@@ -65,7 +65,7 @@
   --ooda-fx: subtle;
   --ooda-scanline-alpha: 0.03;
 
-  --font-mono: "Boyd Mono", ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas,
+  --font-mono: "OODA Mono", ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas,
     "Liberation Mono", Courier, monospace;
 }
 
@@ -83,7 +83,7 @@ body {
 body.terminal-body {
   background: var(--bg-deep);
   color: var(--text-primary);
-  font-family: "Boyd Sans", var(--font-mono);
+  font-family: "OODA Sans", var(--font-mono);
   line-height: 1.6;
   overflow: hidden;
   position: relative;
