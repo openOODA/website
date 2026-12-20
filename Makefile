@@ -44,7 +44,7 @@ $(WASM): $(WASM_SRC)
 
 $(BIN): $(SRC)
 	@mkdir -p bin dist .ooda-cache $(TMPDIR)
-	$(ENV) $(RESOLVED_COMP) build cli/main.oo -o $(BIN)
+	$(ENV) $(RESOLVED_COMP) build --target x86_64-linux cli/main.oo -o $(BIN)
 	@chmod +x $(BIN)
 	@install -m 0755 $(BIN) dist/website
 	@echo "built $(BIN) and dist/website"
@@ -211,8 +211,8 @@ tracker-check:
 
 test: $(BIN) $(WASM)
 	@mkdir -p .ooda-cache
-	@$(ENV) $(RESOLVED_COMP) build tests/test_functional.oo -o $(TBIN) > /dev/null
-	@$(ENV) $(RESOLVED_COMP) build tests/test_refusal.oo -o $(TBIN2) > /dev/null
+	@$(ENV) $(RESOLVED_COMP) build --target x86_64-linux tests/test_functional.oo -o $(TBIN) > /dev/null
+	@$(ENV) $(RESOLVED_COMP) build --target x86_64-linux tests/test_refusal.oo -o $(TBIN2) > /dev/null
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TBIN) | grep -q "PASS: functional" && echo "PASS: functional suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"
 	@OODA_LEAK_CHECK=1 PATH=/nonexistent $(ENV) ./$(TBIN2) | grep -q "PASS: refusal" && echo "PASS: refusal suite under PATH=/nonexistent + OODA_LEAK_CHECK=1"
 	@PATH=/nonexistent $(ENV) ./$(BIN) check | grep -q "verdict=PASS" && echo "PASS: website check gate"
