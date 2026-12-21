@@ -4,9 +4,6 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
-  workflow_run:
-    workflows: ["tracker"]
-    types: [completed]
 
 permissions:
   contents: read
@@ -19,7 +16,6 @@ concurrency:
 
 jobs:
   static-gate:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
