@@ -68,7 +68,7 @@ line-cap:
 file-law:
 	@violations=0; \
 	for ext in py ts rb pl json yaml toml; do \
-		found=$$(find . -name "*.$$ext" -not -path "./.git/*" -not -path "./bin/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" 2>/dev/null | head -3); \
+		found=$$(find . -name "*.$$ext" -not -path "./.git/*" -not -path "./bin/*" -not -path "./dist/*" -not -path "./.ooda-cache/*" -not -path "./docs/.well-known/tdmrep.json" 2>/dev/null | head -3); \
 		if [ -n "$$found" ]; then \
 			echo "VIOLATION: .$$ext forbidden:"; echo "$$found"; violations=$$((violations+1)); \
 		fi; \
@@ -156,6 +156,8 @@ site-gate:
 	test -f docs/index.html; \
 	test -f docs/CNAME; \
 	test -f docs/install.oo; \
+	test -f docs/robots.txt; \
+	test -f docs/.well-known/tdmrep.json; \
 	! test -e docs/install.sh; \
 	! grep -rn "install\.sh" docs; \
 	test -f docs/.nojekyll; \
