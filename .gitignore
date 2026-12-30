@@ -17,3 +17,6 @@ Thumbs.db
 
 # Local audit history (not shipped)
 .agents/
+*.core
+*.tmp.c
+*.oo.bin
