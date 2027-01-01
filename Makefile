@@ -7,6 +7,7 @@
 #                     check, site-gate
 #   make tracker    - regenerate the repository completion tracker in docs/index.html
 #                     from live GitHub state (needs GH_TOKEN or GITHUB_TOKEN)
+#   make forgejo-metadata - update software metadata from the local public catalog only
 #   make site-gate  - static webroot gate over docs/ (refs, CNAME, icons, telemetry)
 #   make clean      - remove build artifacts
 
@@ -22,6 +23,7 @@ OODA_RUNTIME_ROOT ?= $(HOME)/.openooda/bin
 export OODA_RUNTIME_ROOT
 OODA_STANDARD_ROOT ?= $(HOME)/.openooda/ooda-standard
 export OODA_STANDARD_ROOT
+CATALOG_ROOT ?= $(CURDIR)/../catalog
 BIN := bin/website
 WASM := docs/js/site_ui.wasm
 TBIN := .ooda-cache/test_functional
@@ -31,7 +33,7 @@ WASM_SRC := $(sort $(wildcard core/wasm/*.oo))
 
 ENV := OO_LIST_AMBIENT_QUOTA=$(OO_LIST_AMBIENT_QUOTA) OO_LINT_ROOTS=$(CURDIR) OODA_COMPILER=$(RESOLVED_COMP) OODA_FS_READDIR=$(OODA_READDIR) OODA_FS_WRITEDIR=$(OODA_WRITEDIR) OODA_RUNTIME_ROOT=$(OODA_RUNTIME_ROOT) OODA_STANDARD_ROOT=$(OODA_STANDARD_ROOT)
 
-.PHONY: all build wasm test verify clean line-cap file-law academy density vocab shape link-law check site-gate tracker tracker-check assets version-check
+.PHONY: all build wasm test verify clean line-cap file-law academy density vocab shape link-law check site-gate tracker tracker-check assets version-check forgejo-metadata
 
 all: build verify test
 
@@ -196,11 +198,15 @@ version-check:
 
 verify: line-cap file-law academy density vocab shape link-law version-check check site-gate
 
-# Stamps a content hash onto every asset reference in docs/index.html. Assets
-# are edge-cached for hours while the page is cached for minutes, so without
+# Stamps a content hash onto asset references in the index and software pages.
+# Assets are edge-cached for hours while HTML is cached for minutes, so without
 # this a deploy can be served with the previous release's CSS and JavaScript.
 assets:
 	@.github/scripts/assets.sh
+
+# Updates only public package metadata from the sibling public catalog checkout.
+forgejo-metadata:
+	@CATALOG_ROOT="$(CATALOG_ROOT)" .github/scripts/forgejo_metadata.sh
 
 # Regenerates the tracker block and every live version claim in docs/index.html
 # from the live state of the four canonical organizations.

@@ -1,16 +1,11 @@
 #!/usr/bin/env bash
 #
-# assets.sh — stamps a content hash onto every asset reference in docs/index.html.
+# assets.sh — stamps a content hash onto asset references in the HTML pages.
 #
-# GitHub Pages serves the page itself with a ten-minute cache and its assets
-# with a four-hour cache, and the edge keeps both. A deploy therefore publishes
-# new HTML that can still be paired with the previous release's CSS and
-# JavaScript — which is how a layout fix can sit on the server and never reach
-# a browser. Stamping ?v=<hash> on the references makes the asset URL change
-# whenever the asset changes, so the edge has to fetch the new bytes.
-#
-# The hash covers every stylesheet and script together, so one stamp moves the
-# whole set: the page never mixes a new stylesheet with an old script.
+# GitHub Pages serves HTML and assets with different cache lifetimes. Stamping
+# ?v=<hash> makes each reference change whenever the shared asset set changes,
+# so a page never mixes a new stylesheet with an old script. The index and
+# software pages are both covered; --check is read-only and fail-closed.
 #
 set -euo pipefail
 
@@ -19,48 +14,57 @@ cd "$ROOT"
 
 MODE="${1:-}"
 export MODE
+export ROOT
 
 python3 - <<'PYEOF'
-import hashlib, os, re, sys
+import hashlib
+import os
+import re
+import sys
 
-ROOT = os.environ.get("PWD", ".")
-PAGE = os.path.join(ROOT, "docs", "index.html")
+ROOT = os.environ['ROOT']
+MODE = os.environ.get('MODE', '')
+if MODE not in {'', '--check'}:
+    raise SystemExit('usage: assets.sh [--check]')
+PAGES = [os.path.join(ROOT, 'docs', name) for name in ('index.html', 'software.html')]
 
 assets = []
-for sub in ("styles", "js"):
-    d = os.path.join(ROOT, "docs", sub)
-    for name in sorted(os.listdir(d)):
-        if name.endswith(".css") or name.endswith(".js"):
-            assets.append("/%s/%s" % (sub, name))
+for sub in ('styles', 'js'):
+    directory = os.path.join(ROOT, 'docs', sub)
+    for name in sorted(os.listdir(directory)):
+        if name.endswith('.css') or name.endswith('.js'):
+            assets.append('/%s/%s' % (sub, name))
 
 digest = hashlib.sha256()
 for rel in assets:
-    with open(os.path.join(ROOT, "docs", rel.lstrip("/")), "rb") as fh:
+    with open(os.path.join(ROOT, 'docs', rel.lstrip('/')), 'rb') as handle:
         digest.update(rel.encode())
-        digest.update(fh.read())
+        digest.update(handle.read())
 stamp = digest.hexdigest()[:12]
+expected = '?v=' + stamp
+stale = []
+changed = 0
 
-html = open(PAGE, encoding="utf-8").read()
+for page in PAGES:
+    with open(page, encoding='utf-8') as handle:
+        original = handle.read()
+    html = re.sub(r'((?:href|src)="/(?:styles|js)/[^"?]+)\?v=[0-9a-f]*"', r'\1"', original)
+    html = re.sub(r'((?:href|src)="/(?:styles|js)/[^"?]+)"',
+                  lambda match: match.group(1) + expected + '"', html)
+    if html != original:
+        changed += 1
+        if MODE == '--check':
+            stale.append(os.path.relpath(page, ROOT))
+        else:
+            with open(page, 'w', encoding='utf-8') as handle:
+                handle.write(html)
 
-# Drop any previous stamp first, so the script is idempotent.
-html = re.sub(r'((?:href|src)="/(?:styles|js)/[^"?]+)\?v=[0-9a-f]*"', r'\1"', html)
-
-def stamp_ref(match):
-    return match.group(1) + '?v=' + stamp + '"'
-
-html = re.sub(r'((?:href|src)="/(?:styles|js)/[^"?]+)"', stamp_ref, html)
-open(PAGE, "w", encoding="utf-8").write(html)
-
-if os.environ.get("MODE") == "--check":
-    expected = '?v=' + stamp
-    stale = [r for r in re.findall(r'(?:href|src)="/(?:styles|js)/[^"]+"', html)
-             if expected not in r]
+if MODE == '--check':
     if stale:
-        sys.stderr.write("assets: stale asset references:\n  " + "\n  ".join(stale) +
-                         "\nassets: run .github/scripts/assets.sh\n")
+        sys.stderr.write('assets: stale asset references:\n  ' + '\n  '.join(stale) +
+                         '\nassets: run .github/scripts/assets.sh\n')
         raise SystemExit(1)
-    print("assets: %d references stamped with ?v=%s" % (len(assets), stamp))
+    print('assets: %d assets stamped with %s across %d pages' % (len(assets), expected, len(PAGES)))
 else:
-    open(PAGE, "w", encoding="utf-8").write(html)
-    print("assets: stamped %d assets with ?v=%s" % (len(assets), stamp))
+    print('assets: %d assets stamped with %s; updated %d pages' % (len(assets), expected, changed))
 PYEOF
