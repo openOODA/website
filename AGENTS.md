@@ -33,4 +33,4 @@ README.md   project overview & completion tracker docs
 LICENSE     project license
 Makefile    build / test / verify / site-gate / clean (bin/website, .ooda-cache/)
 *(Capped to <=36 lines; see repo docs and git history for full details.)*
-Git: Commit & push to https://git.donkey-augmented.ts.net/ (SSH :2222); weekly Tue 06:00 HST sync mirrors to GitHub.
+Git: Commit & push to the configured `origin` remote (SSH :2222); weekly Tue 06:00 HST sync mirrors to GitHub.
