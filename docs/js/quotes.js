@@ -60,7 +60,7 @@
       agent: "Cursor",
       role: "Multi-Org Navigation",
       accent: "green",
-      quote: "Across five orgs and dozens of packages, seeing every function's exact blast radius right in its parameter list saves hours."
+      quote: "Across four package groups and dozens of packages, seeing every function's exact blast radius right in its parameter list saves hours."
     },
     {
       agent: "DeepSeek",
@@ -90,7 +90,7 @@
       agent: "Gemini",
       role: "Capability Verification",
       accent: "cyan",
-      quote: "When every function declares &FsReadCap or &NetCap in its signature, reviewing five orgs stops being guesswork."
+      quote: "When every function declares &FsReadCap or &NetCap in its signature, reviewing the whole stack stops being guesswork."
     },
     {
       agent: "Grok",

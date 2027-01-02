@@ -4,8 +4,8 @@
 #
 # GitHub Pages serves HTML and assets with different cache lifetimes. Stamping
 # ?v=<hash> makes each reference change whenever the shared asset set changes,
-# so a page never mixes a new stylesheet with an old script. The index and
-# software pages are both covered; --check is read-only and fail-closed.
+# so a page never mixes a new stylesheet with an old script. The index,
+# software, os, and why pages are all covered; --check is read-only and fail-closed.
 #
 set -euo pipefail
 
@@ -26,7 +26,7 @@ ROOT = os.environ['ROOT']
 MODE = os.environ.get('MODE', '')
 if MODE not in {'', '--check'}:
     raise SystemExit('usage: assets.sh [--check]')
-PAGES = [os.path.join(ROOT, 'docs', name) for name in ('index.html', 'software.html')]
+PAGES = [os.path.join(ROOT, 'docs', name) for name in ('index.html', 'software.html', 'os.html', 'why.html')]
 
 assets = []
 for sub in ('styles', 'js'):
