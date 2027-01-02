@@ -2,9 +2,9 @@
 
 Public source for [https://openooda.org](https://openooda.org) (`@openOODA`), served via
 GitHub Pages from `docs/` (the sealed webroot). **v2.8.2** ships the canonical
-5-organization architecture: `@openOODA` (4 platform + `.github`), `@openOODA-core`
-(`11`), `@openOODA-system` (`29`), `@openOODA-apps` (`19`), `@openOODA-games` (`10`)
-= `69` product packages, `78` repositories total. The repository is a pure `.oo` conformance surface over the
+2-organization architecture: `@openOODA` (5 public platform repos) and `@openOODA-private`
+(`68` published product packages: `@core` `16`, `@system` `29`, `@apps` `17`, `@games` `6`).
+The repository is a pure `.oo` conformance surface over the
 static site: every build/test proves the shipped tree is self-contained,
 reference-complete, and telemetry-free.
 

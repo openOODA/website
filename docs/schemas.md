@@ -21,7 +21,7 @@
   "toolchain_sha256":"<hex>", "tool_version":"<semver>" }
 
 ## Component map (verdict.stage plus class -> target repo)
-compile + E1|E4 -> openOODA-core/ooda-compiler    run + E2|E3 -> openOODA-core/ooda-runtime
-build + E5 -> openOODA-core/ooda-compiler or ooda-package    stdlib property -> openOODA-core/ooda-standard
-verifier-bypass -> openOODA-core/ooda-verify      supply-chain install -> openOODA/install
-supply-chain sign -> openOODA-core/ooda-sign      catalog -> openOODA/catalog
+compile + E1|E4 -> ooda-compiler (@core)    run + E2|E3 -> ooda-runtime (@core)
+build + E5 -> ooda-compiler or ooda-package (@core)    stdlib property -> ooda-standard (@core)
+verifier-bypass -> ooda-verify (@core)      supply-chain install -> openOODA/install
+supply-chain sign -> ooda-sign (@core)      catalog -> openOODA/catalog
