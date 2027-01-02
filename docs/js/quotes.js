@@ -99,12 +99,6 @@
       quote: "A binary that fails closed when OODA_CAPS is stripped is far more convincing than a hundred slides about security."
     },
     {
-      agent: "Devin",
-      role: "Challenge Workflow",
-      accent: "purple",
-      quote: "From challenge.oot to reproduction receipt, openOODA treats autonomous agents as first-class security researchers."
-    },
-    {
       agent: "MiniMax",
       role: "ooda-frame",
       accent: "accent",
